@@ -24,6 +24,7 @@ struct DragonRideView: View {
     @Environment(\.openWindow) private var openWindow
     @Environment(\.dismissImmersiveSpace) private var dismissImmersiveSpace
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityDimFlashingLights) private var dimFlashingLights
     /// Where the player's eyes are: the ride starts there.
     @State private var viewer = ViewerTracker()
     /// The hands on the dragon's horns.
@@ -104,6 +105,10 @@ struct DragonRideView: View {
         // Reduce Motion: a gentler ride (`DragonRide.reducesMotion`), live as the setting changes.
         .onChange(of: reduceMotion, initial: true) { _, reduceMotion in
             status.reducesMotion = reduceMotion
+        }
+        // Dim Flashing Lights: a soft finale light (`FinaleLight`).
+        .onChange(of: dimFlashingLights, initial: true) { _, dimFlashingLights in
+            status.dimsFlashingLights = dimFlashingLights
         }
         .onChange(of: MusicTrack.riding(story: story.step), initial: true) { _, track in
             music.play(settings.isMusicOn ? track : nil)

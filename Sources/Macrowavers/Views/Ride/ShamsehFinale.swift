@@ -36,8 +36,10 @@ extension DragonRideSystem {
         // Reduce Motion: no light rushing at the player, only the light at the heart brightening.
         let rush = step == .epilogue || state.status.reducesMotion ? 0 : 900 * Elixir.smoothstep(from: 0, to: 0.4, flight)
         state.rush.components[ParticleEmitterComponent.self]?.mainEmitter.birthRate = rush
-        state.flash.isEnabled = flight > 0.75
-        state.flash.components.set(OpacityComponent(opacity: Elixir.smoothstep(from: 0.8, to: 1, flight)))
+        // Dim Flashing Lights: the light comes up slowly and stays soft (`FinaleLight`).
+        let light = FinaleLight.opacity(flight: flight, dimsFlashingLights: state.status.dimsFlashingLights)
+        state.flash.isEnabled = light > 0
+        state.flash.components.set(OpacityComponent(opacity: light))
         state.flash.scale = SIMD3(repeating: step == .epilogue ? epilogueLight : 1)
         if elapsed > finaleFlight + finaleHold {
             state.story.rideEnded()

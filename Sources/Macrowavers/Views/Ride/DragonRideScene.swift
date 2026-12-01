@@ -20,6 +20,8 @@ final class RideStatus {
     /// The player's Reduce Motion setting (`DragonRideView`): a gentler ride (`DragonRide.reducesMotion`) and a finale
     /// without its rush of light.
     var reducesMotion = false
+    /// The player's Dim Flashing Lights setting (`DragonRideView`): the finale's light comes up slowly and stays soft.
+    var dimsFlashingLights = false
 }
 
 /// The ride on the dragon's back (`DragonRide`), drawn around the player: the dragon under them, a glow that brings
