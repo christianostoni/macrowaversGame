@@ -284,6 +284,8 @@ Sources/Macrowavers/
 ├── Model/GameLanguage.swift             The languages the game is told in; `Locale.words` looks a sentence up
 ├── Views/GameLanguageEnvironment.swift  `.gameLanguage(_:)`: a view's words in the player's language
 ├── Views/GameTextScale.swift            Larger Text: how much the panels and their words grow
+├── Model/Untangle/DragonSound.swift     The dragon's sounds, their captions, which sound when, where it came from
+├── Views/Untangle/SoundCaptionView.swift  The dragon's sounds captioned under the gaze
 ├── Resources/Localizable.xcstrings      The string catalog: every sentence the player reads
 ├── Resources/InfoPlist.xcstrings        The hand-tracking request, translated
 ├── Views/AppIconMenu.swift              The app icon picker, a row of the Settings window
@@ -464,6 +466,11 @@ story's pages, answers, subtitles and icon names can all be looked up.
 has its Persian, Italian and German words with the same numbers in them (Persian digits in Persian); the
 hand-tracking request is asked in each language.
 
+`SoundCaptionTests.swift`: each change of the dragon makes its sound once (the growl as it grows restless, each move
+of its fit, the swoop), every sound has its caption, a dragon in view gets no arrow and one out of view is pointed
+at, an old caption going away leaves the new one, and captions follow visionOS until the player chooses (a launch
+argument's YES or NO read too).
+
 `GameTextScaleTests.swift`: the usual text size leaves the panels as they are, larger text makes them larger up to
 the cap (and smaller down to the floor), the system's text stops at the last size within the cap, and past the cap
 the subtitles' words keep growing.
@@ -532,6 +539,22 @@ by, `panel`, the same held between 0.8 and 1.6.
 To try it in the simulator: `xcrun simctl ui <udid> content_size accessibility-extra-extra-extra-large`
 (`large` puts it back).
 
+## Sound captions
+
+For players who cannot hear the island dragon, its sounds are captioned (`SoundCaptionView`): "[the dragon growls]"
+when it is about to lose its temper (the only warning before a fit), "[the dragon roars]", "[the dragon thrashes]"
+and "[the dragon swoops]", in the player's language. A caption floats under the subtitles' place, a little below the
+gaze, for 2.5 s; when the dragon was out of view it has an arrow towards it (left, right, or a U-turn for behind,
+`CaptionDirection`), as spatial sound tells a hearing player where to look.
+
+- **One rule for sound and caption:** `DragonSoundCue` decides which sound each change of the dragon makes (a move of
+  its fit, flying to the player, growing restless). `DragonEffects` plays it, `DragonBodySystem` captions it
+  (`UntangleViewModel.heard`), each with its own cue.
+- **When:** they follow visionOS's Closed Captions setting (`UIAccessibility.isClosedCaptioningEnabled`) until the
+  player turns **Sound Captions** on or off in Settings (`GameSettings.soundCaptions`, nil until then).
+- **Not captioned:** the ride's sounds, each already said in words (a banana refused, poison, a new stage, the feast
+  lost or won), and the fruit's, which follow the player's own hands in front of them.
+
 ## Settings
 
 **Settings**, under Start, opens the Settings window with `pushWindow`: it takes the launch window's place, and the
@@ -543,6 +566,7 @@ The `Window` scene is suppressed at launch and never restored. Its rows (`Settin
 |---|---|---|
 | **Language: Text** | Vision Pro's Language | The language of the pages, hints and subtitles (English, فارسی, Italiano, Deutsch); see [Languages](#languages) |
 | **Music** | on | Off: `GameMusic` plays nothing, on the island and on the ride |
+| **Sound Captions** | visionOS's Closed Captions | Captions for the island dragon's sounds; see [Sound captions](#sound-captions) |
 | **Narrator's Voice** | on | Off: the scroll's story is not read aloud and the music does not step back; the subtitles show as usual |
 | **Play with Taps** | off | On: hand tracking is never started (no permission asked) and the game plays as when the player did not allow it: a tap chops the pineapple, a tap on a gem brews the elixir, the dragon flies itself and a tap on the sky breathes fire |
 | **App Icon** | Stone Dragon | See [The app icon](#the-app-icon); hidden where alternate icons are not supported (the simulator) |

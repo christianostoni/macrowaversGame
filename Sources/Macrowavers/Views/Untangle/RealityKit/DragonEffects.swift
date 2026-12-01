@@ -13,7 +13,7 @@ import AppKit
 /// `DragonWhoosh` (m4a/wav/mp3/caf) they play as spatial audio from the head.
 @MainActor
 final class DragonEffects {
-    nonisolated static let soundNames = ["DragonGrowl", "DragonRoar", "DragonRumble", "DragonWhoosh"]
+    nonisolated static let soundNames = DragonSound.allCases.map(\.rawValue)
     /// Flames per second of the breath of fire at its strongest (the roar's and the ride's long breath).
     static let fireRate: Float = 520
     /// The roar's flames at birth and how fast they leave (head space; they reach ~0.65 × `roarSpeed`).
@@ -25,9 +25,8 @@ final class DragonEffects {
     private let fire = Entity()
     private weak var voiceSource: Entity?
     private var sounds: [String: AudioFileResource] = [:]
-    private var lastAction: DragonAction?
-    private var lastMood: DragonMood?
-    private var lastManeuver: DragonFlight.Maneuver?
+    /// Which sound each change of the dragon makes: the captions follow the same rule (`DragonBodySystem`).
+    private var cue = DragonSoundCue()
     private var smokeLevel = -1
     private var fireLevel = -1
 
@@ -76,34 +75,11 @@ final class DragonEffects {
         playSounds(for: frame)
     }
 
-    /// Sounds tied to changes of move, manoeuvre or mood.
+    /// Sounds tied to changes of move, manoeuvre or mood (`DragonSoundCue`).
     private func playSounds(for frame: DragonFrame) {
-        if frame.action != lastAction {
-            lastAction = frame.action
-            if let name = Self.sound(for: frame.action) { play(name) }
+        for sound in cue.sounds(mood: frame.mood, action: frame.action, maneuver: frame.flight?.maneuver) {
+            play(sound.rawValue)
         }
-        let maneuver = frame.flight?.maneuver
-        if maneuver != lastManeuver {
-            lastManeuver = maneuver
-            if let name = Self.sound(for: maneuver) { play(name) }
-        }
-        if frame.mood != lastMood {
-            if frame.mood == .restless { play("DragonGrowl") }
-            lastMood = frame.mood
-        }
-    }
-
-    private static func sound(for action: DragonAction?) -> String? {
-        switch action {
-        case .rearUp: "DragonRoar"
-        case .turn: "DragonRumble"
-        case .tailLash, .coil: "DragonWhoosh"
-        case nil: nil
-        }
-    }
-
-    private static func sound(for maneuver: DragonFlight.Maneuver?) -> String? {
-        maneuver == .approach ? "DragonWhoosh" : nil
     }
 
     private func play(_ name: String) {

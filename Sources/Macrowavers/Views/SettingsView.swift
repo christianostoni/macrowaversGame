@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// The Settings window, opened by the Settings button under Start: pushed in place of the launch window, which comes
 /// back when it closes (Done or the window's close button), so Start is never hidden behind it. The player's settings
@@ -18,6 +19,15 @@ struct SettingsView: View {
 
     @Environment(GameSettings.self) private var settings
     @Environment(\.dismissWindow) private var dismissWindow
+
+    /// Sound Captions: visionOS's Closed Captions setting until the player changes it here.
+    private var soundCaptions: Binding<Bool> {
+        Binding {
+            settings.showsSoundCaptions(systemCaptions: UIAccessibility.isClosedCaptioningEnabled)
+        } set: {
+            settings.soundCaptions = $0
+        }
+    }
 
     var body: some View {
         @Bindable var settings = settings
@@ -42,10 +52,17 @@ struct SettingsView: View {
                 Section {
                     Toggle("Music", isOn: $settings.isMusicOn)
                     Toggle("Narrator's Voice", isOn: $settings.isNarratorVoiceOn)
+                    Toggle("Sound Captions", isOn: soundCaptions)
                 } header: {
                     Text("Sound")
                 } footer: {
-                    Text("The story's subtitles show even without the narrator's voice.")
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("The story's subtitles show even without the narrator's voice.")
+                        Text("""
+                            Sound Captions show what the dragon's sounds say, with an arrow towards it. They follow \
+                            Closed Captions in Accessibility until you change them here.
+                            """)
+                    }
                 }
                 Section {
                     Toggle("Play with Taps", isOn: $settings.playsWithTaps)

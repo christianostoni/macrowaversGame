@@ -36,6 +36,10 @@ final class UntangleViewModel {
     /// Which hand holds which node (from the manipulation events).
     private(set) var handGrabs = HandGrabs()
 
+    /// The caption of the dragon's last sound (`SoundCaptionView`), until it fades (`clearSoundCaption`).
+    private(set) var soundCaption: SoundCaption?
+    @ObservationIgnored private var soundCaptionCount = 0
+
     // MARK: - Model
 
     @ObservationIgnored private(set) var simulation: TangleSimulation
@@ -114,6 +118,19 @@ final class UntangleViewModel {
     /// Node dragged by the player (not by the dragon) that the head looks at: never the head itself, when the player
     /// holds it.
     var lookedAtNodeIndex: Int? { grabOrder.first { $0 != 0 } }
+
+    // MARK: - Sound captions
+
+    /// The dragon made `sound`, `direction` from where the player was looking (nil: in view).
+    func heard(_ sound: DragonSound, from direction: CaptionDirection?) {
+        soundCaptionCount += 1
+        soundCaption = SoundCaption(sound: sound, direction: direction, id: soundCaptionCount)
+    }
+
+    /// `caption` has been read: it goes, unless a newer one has taken its place.
+    func clearSoundCaption(_ caption: SoundCaption) {
+        if soundCaption == caption { soundCaption = nil }
+    }
 
     // MARK: - Dragon actions
 

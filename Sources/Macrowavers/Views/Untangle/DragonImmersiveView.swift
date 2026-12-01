@@ -53,6 +53,12 @@ struct DragonImmersiveView: View {
                 subtitles.components.set(BillboardComponent())
                 content.add(subtitles)
             }
+            // The dragon's sounds, captioned, under the subtitles' place.
+            if let captions = attachments.entity(for: SoundCaptionView.attachmentID) {
+                captions.components.set(StorySubtitleComponent(viewer: viewer, lift: -0.1))
+                captions.components.set(BillboardComponent())
+                content.add(captions)
+            }
             // Once the island is there, how to pick its fruit: a little below the gaze too.
             if let treeHint = attachments.entity(for: TreeHintView.attachmentID) {
                 treeHint.components.set(StorySubtitleComponent(viewer: viewer))
@@ -398,6 +404,12 @@ private extension DragonImmersiveView {
         Attachment(id: ElixirPanelView.attachmentID) {
             ElixirPanelView()
                 .environment(orchard)
+                .gameLanguage(settings.textLanguage)
+        }
+        Attachment(id: SoundCaptionView.attachmentID) {
+            SoundCaptionView()
+                .environment(viewModel)
+                .environment(settings)
                 .gameLanguage(settings.textLanguage)
         }
         Attachment(id: TreeHintView.attachmentID) {
