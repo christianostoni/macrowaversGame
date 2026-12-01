@@ -72,18 +72,23 @@ struct DragonRideView: View {
         } attachments: {
             Attachment(id: StoryPanelView.attachmentID) {
                 StoryPanelView(hasBackdrop: true)
+                    .gameLanguage(settings.textLanguage)
             }
             Attachment(id: Self.messagesID) {
                 FeastMessagesView()
+                    .gameLanguage(settings.textLanguage)
             }
             Attachment(id: Self.hintID) {
                 HornsHintView(status: status)
+                    .gameLanguage(settings.textLanguage)
             }
             Attachment(id: Self.loadingID) {
                 RideLoadingView(isLoaded: isLoaded)
+                    .gameLanguage(settings.textLanguage)
             }
             Attachment(id: Self.titleID) {
                 RideTitleView(isLoaded: isLoaded, status: status)
+                    .gameLanguage(settings.textLanguage)
             }
         }
         // Without hand tracking, a tap on the sky breathes fire (the snap's alternative).
@@ -188,6 +193,7 @@ private struct RideLoadingView: View {
 private struct RideTitleView: View {
     let isLoaded: Bool
     let status: RideStatus
+    @Environment(\.locale) private var locale
 
     var body: some View {
         ZStack {
@@ -195,7 +201,7 @@ private struct RideTitleView: View {
                 Button {
                     status.isChapterOpened = true
                 } label: {
-                    StoryPageCard(page: StoryStep.rideTitle, isChapter: true) {
+                    StoryPageCard(page: StoryStep.rideTitle, in: locale, isChapter: true) {
                         Label("Tap to continue", systemImage: "hand.tap")
                             .font(.callout.weight(.medium))
                             .foregroundStyle(.secondary)
@@ -277,9 +283,9 @@ private struct HornsHintView: View {
 private struct FeastMessagesView: View {
     @Environment(StoryViewModel.self) private var story
     /// A word for a moment after something happens.
-    @State private var flash: String?
+    @State private var flash: LocalizedStringResource?
     /// The current stage's hint, for its first seconds.
-    @State private var hint: String?
+    @State private var hint: LocalizedStringResource?
 
     private var feast: FeastProgress { story.feast }
 
@@ -293,7 +299,7 @@ private struct FeastMessagesView: View {
                     .frame(maxWidth: 560)
                     .shadow(color: .black.opacity(0.6), radius: 6)
                     .transition(.scale.combined(with: .opacity))
-                    .id(message)
+                    .id(message.key)
             }
         }
         .animation(.easeInOut(duration: 0.4), value: story.step)
@@ -315,7 +321,7 @@ private struct FeastMessagesView: View {
     }
 
     /// What the whole feast is doing, when it is not just playing.
-    private var phaseMessage: String? {
+    private var phaseMessage: LocalizedStringResource? {
         switch feast.phase {
         case .playing: nil
         case .failed: "The poison shattered the shamseh!"
@@ -324,7 +330,7 @@ private struct FeastMessagesView: View {
     }
 
     /// What each stage of the sky brings.
-    private static func hint(stage: Int) -> String {
+    private static func hint(stage: Int) -> LocalizedStringResource {
         switch stage {
         case 0: "Eat the fruits. Push the horns forward to fly faster."
         case 1: "No Bananas! The dragon spits them: don't waste your time."
@@ -338,7 +344,7 @@ private struct FeastMessagesView: View {
         let stage: Int
     }
 
-    private func show(_ message: String?) async {
+    private func show(_ message: LocalizedStringResource?) async {
         guard let message else { return }
         flash = message
         try? await Task.sleep(for: .seconds(2))

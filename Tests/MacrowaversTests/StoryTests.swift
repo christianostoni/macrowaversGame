@@ -67,7 +67,7 @@ struct StoryTests {
         #expect(StoryStep.allCases.filter { !$0.revealsWorld } == [.start, .scroll, .chapter])
         // No placeholder text left from the wireframes.
         let pages = StoryStep.allCases.compactMap(\.page) + [StoryStep.rideTitle]
-        let text = pages.flatMap { [$0.title] + $0.lines }
+        let text = pages.flatMap { [$0.title].compactMap(\.self) + $0.lines }.map(\.key)
         #expect(!text.contains { $0.contains("XXX") })
         // Chapter II is named while the ride loads, in front of the eyes.
         #expect(StoryStep.rideTitle.title == "Chapter II" && StoryStep.rideTitle.anchor == .viewer)

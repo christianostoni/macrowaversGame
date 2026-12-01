@@ -281,6 +281,9 @@ Sources/Macrowavers/
 ├── Views/DragonLoadingView.swift        The loading animation (sprite sheet DragonLoading.png, Assets/Blender/loading-dragon/)
 ├── Views/SettingsView.swift             Screen 1: the Settings window (pushed in place of the launch window)
 ├── Model/GameSettings.swift             The player's settings, kept between launches (UserDefaults)
+├── Model/GameLanguage.swift             The languages the game is told in; `Locale.words` looks a sentence up
+├── Views/GameLanguageEnvironment.swift  `.gameLanguage(_:)`: a view's words in the player's language
+├── Resources/Localizable.xcstrings      The string catalog: every sentence the player reads
 ├── Views/AppIconMenu.swift              The app icon picker, a row of the Settings window
 ├── Model/AppIconChoice.swift            The app icons (asset catalog names, titles)
 ├── Model/Story/MusicTrack.swift         Which track plays at each step (intro, puzzle, farewell, ride)
@@ -448,11 +451,43 @@ the subtitles spell "Div" as the scroll does, and the paper reaches the painting
 `GazeFollowTests.swift`: the subtitles float 15° below the gaze, stay still while the player reads, and glide under
 the new gaze after a bigger turn.
 
-`GameSettingsTests.swift`: a first launch has the music, the narrator's voice and the hand gestures on, and the
-settings are the same at the next launch.
+`GameSettingsTests.swift`: a first launch has the music, the narrator's voice and the hand gestures on and reads in
+the headset's language, and the settings are the same at the next launch.
+
+`GameLanguageTests.swift`: the game offers the languages its catalog has words for, each named in its own words,
+only Persian from right to left; words are looked up in a locale's language (in English where it has none), and the
+story's pages, answers, subtitles and icon names can all be looked up.
 
 `AppIconTests.swift`: the stone dragon is the primary icon, every choice is found again from the system's icon
 name, and every alternate icon is declared in the app's Info.plist.
+
+## Languages
+
+Every word the player reads is in one string catalog, `Sources/Macrowavers/Resources/Localizable.xcstrings`. Its own
+language is English, and the English sentence is the key, so the code reads as before: `Text("Start")`. Today it has
+English only; a language is added by translating the catalog (in Xcode's editor), and the game then offers it by
+itself.
+
+- **Which language.** By default the headset's: visionOS picks the app's language from the player's own list (and
+  lists the app under Settings > Apps once it has more than one). The player can choose another in the game's
+  Settings (`GameSettings.textLanguage`, a `GameLanguage`: English, Persian, Italian, German). The **Language**
+  section shows only when the catalog has more than one of them (`GameLanguage.offered(from:)`,
+  `Bundle.main.localizations`).
+- **How a view says it.** `.gameLanguage(_:)` (`GameLanguageEnvironment.swift`) sets the environment's `locale` and
+  layout direction (right to left for Persian): on the root of each window, and inside each RealityView attachment.
+  `Text("…")`, `Label("…")` and `Button("…")` then look the sentence up by themselves.
+- **Text the model holds** (the story's pages and answers in `StoryStep`, the subtitles in `StoryNarration`, the
+  icons' names) is a `LocalizedStringResource`, not a `String`: `Text(resource)` shows it, and a view that needs the
+  words themselves (the fruit's panel cuts its hint in two lines) asks `locale.words(resource)` with
+  `@Environment(\.locale)`. Never `String(localized:locale:)`: that locale only writes the numbers, the words stay
+  in the app's language.
+- **Numbers** written into a sentence (`"Elixir \(found)/\(needed)"`) follow the language too: Persian digits in
+  Persian.
+- **A new sentence** needs nothing more than being written this way. The compiler lists the sentences the code
+  shows (`SWIFT_EMIT_LOC_STRINGS`, `Configs/Base.xcconfig`) and a build in Xcode adds a new one to the catalog and
+  marks one the code no longer says as stale. Commit the catalog with the code.
+- **Never translated**: the game's name on the launch window (`Text(verbatim:)`) and each language's own name in the
+  Language menu.
 
 ## Settings
 
@@ -463,6 +498,7 @@ The `Window` scene is suppressed at launch and never restored. Its rows (`Settin
 
 | Setting | Default | What changes |
 |---|---|---|
+| **Language: Text** | Vision Pro's Language | The language of the pages, hints and subtitles; see [Languages](#languages). Hidden while the game has one language only |
 | **Music** | on | Off: `GameMusic` plays nothing, on the island and on the ride |
 | **Narrator's Voice** | on | Off: the scroll's story is not read aloud and the music does not step back; the subtitles show as usual |
 | **Play with Taps** | off | On: hand tracking is never started (no permission asked) and the game plays as when the player did not allow it: a tap chops the pineapple, a tap on a gem brews the elixir, the dragon flies itself and a tap on the sky breathes fire |

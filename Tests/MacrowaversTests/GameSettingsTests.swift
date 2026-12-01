@@ -36,6 +36,31 @@ struct GameSettingsTests {
         }
     }
 
+    @Test func aFirstLaunchReadsInTheHeadsetsLanguage() {
+        withDefaults { defaults in
+            #expect(GameSettings(defaults: defaults).textLanguage == nil)
+        }
+    }
+
+    @Test func theChosenLanguageIsTheSameAtTheNextLaunch() {
+        withDefaults { defaults in
+            let settings = GameSettings(defaults: defaults)
+            settings.textLanguage = .italian
+            #expect(GameSettings(defaults: defaults).textLanguage == .italian)
+
+            // Back to the headset's language.
+            settings.textLanguage = nil
+            #expect(GameSettings(defaults: defaults).textLanguage == nil)
+        }
+    }
+
+    @Test func aLanguageTheGameDoesNotKnowIsTheHeadsets() {
+        withDefaults { defaults in
+            defaults.set("tlh", forKey: "textLanguage")
+            #expect(GameSettings(defaults: defaults).textLanguage == nil)
+        }
+    }
+
     @Test func turnedBackOnTheyStayOn() {
         withDefaults { defaults in
             let settings = GameSettings(defaults: defaults)

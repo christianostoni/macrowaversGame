@@ -9,7 +9,8 @@ enum StoryNarration {
     struct Cue: Equatable {
         /// Seconds into the narration.
         let start: TimeInterval
-        let text: String
+        /// What the narrator says, to look up in the player's language (in English here: the string catalog's key).
+        let text: LocalizedStringResource
     }
 
     static let fileName = "StoryNarration"
@@ -42,7 +43,7 @@ enum StoryNarration {
     static let scrollStartTime: TimeInterval = 7
 
     /// What the narrator is saying `time` s into the narration (nil before it and once it has ended).
-    static func subtitle(at time: TimeInterval) -> String? {
+    static func subtitle(at time: TimeInterval) -> LocalizedStringResource? {
         guard time >= 0, time < duration + lastCueHold else { return nil }
         return cues.last { $0.start <= time }?.text
     }

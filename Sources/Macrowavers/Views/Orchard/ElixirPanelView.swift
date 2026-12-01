@@ -7,6 +7,7 @@ struct ElixirPanelView: View {
     static let attachmentID = "ElixirPanel"
 
     @Environment(OrchardViewModel.self) private var orchard
+    @Environment(\.locale) private var locale
 
     var body: some View {
         // Hidden in SwiftUI, not by disabling its entity (see DragonImmersiveView).
@@ -54,10 +55,10 @@ struct ElixirPanelView: View {
             let missing = Elixir.ingredientCount - orchard.orbitingCount
             return orchard.orbitingCount == 0
                 ? nil
-                : "Every fruit hides a gem. Find \(missing) more."
+                : locale.words("Every fruit hides a gem. Find \(missing) more.")
         case .ready:
             // The hologram hand shows the snap: no words.
-            return orchard.isHandTrackingAvailable ? nil : "Tap a gem to create the elixir."
+            return orchard.isHandTrackingAvailable ? nil : locale.words("Tap a gem to create the elixir.")
         case .fusing, .brewed, .flying, .delivered, .poured:
             // The snap is done: the brew speaks for itself.
             return nil

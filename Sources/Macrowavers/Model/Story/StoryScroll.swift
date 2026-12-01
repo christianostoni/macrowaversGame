@@ -37,7 +37,7 @@ final class StoryScroll {
     /// The narration is playing: from the scroll's opening until it ends or the scroll rolls up.
     private(set) var isNarrating = false
     /// What the narrator is saying (nil: nothing).
-    private(set) var subtitle: String?
+    private(set) var subtitle: LocalizedStringResource?
     /// When the narration started, on `now` (nil: not started).
     @ObservationIgnored private var narrationStart: TimeInterval?
     /// The paper moves with the voice until the player drags it.

@@ -36,6 +36,7 @@ struct MacrowaversApp: App {
                 .environment(untangleViewModel)
                 .environment(orchardViewModel)
                 .environment(storyViewModel)
+                .environment(settings)
         }
         .windowStyle(.plain)
         .windowResizability(.contentSize)

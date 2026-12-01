@@ -11,6 +11,7 @@ struct TreeHintView: View {
 
     @Environment(StoryViewModel.self) private var story
     @Environment(OrchardViewModel.self) private var orchard
+    @Environment(\.locale) private var locale
     /// The player pinched the page: it is read, it does not come back.
     @State private var isDismissed = false
 
@@ -41,14 +42,14 @@ struct TreeHintView: View {
     /// Drawn as a story page (`StoryPageCard`): its two lines in italic, no title (gold is for the chapters and the
     /// dragon's thanks), the hint under them like the story's "Tap to continue".
     private var page: some View {
-        StoryPageCard(page: Self.words, isChapter: false) {
+        StoryPageCard(page: Self.words, in: locale, isChapter: false) {
             Label("Pinch to pick a fruit", systemImage: "hand.pinch")
                 .font(.callout.weight(.medium))
                 .foregroundStyle(.secondary)
         }
     }
 
-    private static let words = StoryStep.Page(title: "", lines: ["Every fruit hides a gem.",
+    private static let words = StoryStep.Page(title: nil, lines: ["Every fruit hides a gem.",
                                                                  "Find three to create the elixir for the dragon."],
                                               anchor: .viewer, advance: .tap)
 }

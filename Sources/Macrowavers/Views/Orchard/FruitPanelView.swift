@@ -9,22 +9,27 @@ struct FruitPanelView: View {
     static let attachmentID = "FruitPanel"
 
     @Environment(OrchardViewModel.self) private var orchard
+    /// The language of its words: looked up here (`Locale.words`), since the hint is cut in two before it is shown.
+    @Environment(\.locale) private var locale
 
     var body: some View {
         // Hidden in SwiftUI, not by disabling its entity (see DragonImmersiveView).
         ZStack {
             if orchard.focusedFruitID != nil {
                 card
-                    .id(title + hint)
+                    .id(words)
                     .transition(.opacity)
             }
         }
-        .animation(.easeInOut(duration: 0.4), value: title + hint)
+        .animation(.easeInOut(duration: 0.4), value: words)
     }
 
+    /// Everything the page says: a change of it fades the old page into the new one.
+    private var words: String { (title ?? "") + hint }
+
     /// Big, above the hint, only for a fruit not needed: the notice can't pass for the usual instructions.
-    private var title: String {
-        orchard.isFocusedFruitNotNeeded ? "All three gems found!" : ""
+    private var title: String? {
+        orchard.isFocusedFruitNotNeeded ? locale.words("All three gems found!") : nil
     }
 
     private var isEmpty: Bool { orchard.isFocusedFruitEmpty && orchard.isFocusedFruitExplored }
@@ -32,8 +37,7 @@ struct FruitPanelView: View {
     /// Drawn as a story page (`StoryPageCard`): the hint in its italic lines, one or two, at the story's one size; under
     /// it, like the story's "Tap to continue", the worms caught or how to turn the fruit.
     private var card: some View {
-        StoryPageCard(page: StoryStep.Page(title: title, lines: Self.lines(of: hint), anchor: .viewer, advance: .tap),
-                      isChapter: false) {
+        StoryPageCard(title: title, lines: Self.lines(of: hint), isChapter: false) {
             if let detail {
                 Label(detail.text, systemImage: detail.icon)
                     .font(.callout.weight(.medium).monospacedDigit())
@@ -48,9 +52,11 @@ struct FruitPanelView: View {
     /// The small line under the hint: the worms caught, or how to turn the fruit with its ring of light (`TurnRing`).
     private var detail: (text: String, icon: String)? {
         if orchard.focusedFruit?.kind == .apple && orchard.focusedOrb == .sealed && orchard.isAppleOpen {
-            return ("Worms caught: \(orchard.caughtWorms)/\(orchard.wormCount)", "ant")
+            return (locale.words("Worms caught: \(orchard.caughtWorms)/\(orchard.wormCount)"), "ant")
         }
-        return isEmpty ? nil : ("Pinch the ring of light and slide round it to turn the fruit", "hand.pinch")
+        return isEmpty
+            ? nil
+            : (locale.words("Pinch the ring of light and slide round it to turn the fruit"), "hand.pinch")
     }
 
     /// A story page's lines are each one line long: a long hint is cut in two, at the sentence's break nearest its
@@ -71,7 +77,12 @@ struct FruitPanelView: View {
         return [words[..<cut].joined(separator: " "), words[cut...].joined(separator: " ")]
     }
 
+    /// What to do with the fruit, in the player's language.
     private var hint: String {
+        hintWords.map(locale.words) ?? ""
+    }
+
+    private var hintWords: LocalizedStringResource? {
         switch orchard.focusedOrb {
         case .revealed:
             return orchard.elixirState == .gathering
@@ -85,7 +96,7 @@ struct FruitPanelView: View {
     }
 
     /// Under the title of a fruit not needed: how to go on (it can still be played with), then that it goes back.
-    private var fullFlaskHint: String {
+    private var fullFlaskHint: LocalizedStringResource {
         if orchard.isFocusedFruitGoingBack { return "This one goes back to the tree." }
         guard orchard.elixirState == .ready else { return "The elixir is brewing." }
         return orchard.isHandTrackingAvailable
@@ -93,8 +104,8 @@ struct FruitPanelView: View {
             : "Tap “Create the Elixir” to brew it."
     }
 
-    /// How to open the focused fruit.
-    private var openHint: String {
+    /// How to open the focused fruit (none in front of the player: no words).
+    private var openHint: LocalizedStringResource? {
         switch orchard.focusedFruit?.kind {
         case .apple:
             if !orchard.isAppleOpen { return "Pull to open the apple." }
@@ -114,7 +125,7 @@ struct FruitPanelView: View {
                 ? "Chop the pineapple with an open hand."
                 : "Tap it to cut it open."
         case nil:
-            return ""
+            return nil
         }
     }
 }

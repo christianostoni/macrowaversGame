@@ -2,7 +2,8 @@ import SwiftUI
 
 /// The Settings window, opened by the Settings button under Start: pushed in place of the launch window, which comes
 /// back when it closes (Done or the window's close button), so Start is never hidden behind it. The player's settings
-/// (`GameSettings`), the app icon (`AppIconMenu`) and, in About, the game's pages on its website: the privacy policy
+/// (`GameSettings`), the language of the game's words once it has more than one (`GameLanguage`), the app icon
+/// (`AppIconMenu`) and, in About, the game's pages on its website: the privacy policy
 /// (Apple asks for a link inside the app as well as on the App Store), support, and the credits, which name the
 /// artists whose CC BY work the game uses (`CREDITS.md`). The pages open in Safari.
 struct SettingsView: View {
@@ -12,6 +13,8 @@ struct SettingsView: View {
     private static let support = URL(string: "https://macrowavers.pages.dev/support/")!
     private static let credits = URL(string: "https://macrowavers.pages.dev/credits/")!
     private static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "–"
+    /// The languages the game has words for: those of the app's string catalog.
+    private static let languages = GameLanguage.offered(from: Bundle.main.localizations)
 
     @Environment(GameSettings.self) private var settings
     @Environment(\.dismissWindow) private var dismissWindow
@@ -20,6 +23,22 @@ struct SettingsView: View {
         @Bindable var settings = settings
         NavigationStack {
             Form {
+                // Nothing to choose while the game is told in one language only.
+                if Self.languages.count > 1 {
+                    Section {
+                        Picker("Text", selection: $settings.textLanguage) {
+                            Text("Vision Pro's Language").tag(GameLanguage?.none)
+                            ForEach(Self.languages) { language in
+                                // In its own words, whatever the game's language: never looked up.
+                                Text(verbatim: language.name).tag(GameLanguage?.some(language))
+                            }
+                        }
+                    } header: {
+                        Text("Language")
+                    } footer: {
+                        Text("The words on the game's pages and the story's subtitles.")
+                    }
+                }
                 Section {
                     Toggle("Music", isOn: $settings.isMusicOn)
                     Toggle("Narrator's Voice", isOn: $settings.isNarratorVoiceOn)
@@ -59,6 +78,7 @@ struct SettingsView: View {
                 }
             }
         }
+        .gameLanguage(settings.textLanguage)
         .frame(width: 540, height: 700)
     }
 }

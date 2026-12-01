@@ -141,29 +141,7 @@ struct DragonImmersiveView: View {
             playArea.orientation = placement.rotation
         }
         attachments: {
-            Attachment(id: StoryPanelView.attachmentID) {
-                StoryPanelView()
-                    .environment(story)
-            }
-            Attachment(id: ScrollHintView.attachmentID) {
-                ScrollHintView(scroll: storyScroll)
-            }
-            Attachment(id: StorySubtitleView.attachmentID) {
-                StorySubtitleView(scroll: storyScroll)
-            }
-            Attachment(id: FruitPanelView.attachmentID) {
-                FruitPanelView()
-                    .environment(orchard)
-            }
-            Attachment(id: ElixirPanelView.attachmentID) {
-                ElixirPanelView()
-                    .environment(orchard)
-            }
-            Attachment(id: TreeHintView.attachmentID) {
-                TreeHintView()
-                    .environment(story)
-                    .environment(orchard)
-            }
+            panels
         }
         .gesture(tapDragonGesture)
         .orchardInteractions()
@@ -390,6 +368,44 @@ struct DragonImmersiveView: View {
             @unknown default: .unknown
             }
         })
+    }
+}
+
+private extension DragonImmersiveView {
+    /// The words inside the space, each a RealityView attachment: the story's pages, the scroll's hint and its
+    /// subtitles, the fruit's panel, the orbit's label and the tree's hint. Each is given its view models and the
+    /// player's language (`gameLanguage`) here, whatever an attachment inherits from the RealityView.
+    @AttachmentContentBuilder
+    var panels: some AttachmentContent {
+        Attachment(id: StoryPanelView.attachmentID) {
+            StoryPanelView()
+                .environment(story)
+                .gameLanguage(settings.textLanguage)
+        }
+        Attachment(id: ScrollHintView.attachmentID) {
+            ScrollHintView(scroll: storyScroll)
+                .gameLanguage(settings.textLanguage)
+        }
+        Attachment(id: StorySubtitleView.attachmentID) {
+            StorySubtitleView(scroll: storyScroll)
+                .gameLanguage(settings.textLanguage)
+        }
+        Attachment(id: FruitPanelView.attachmentID) {
+            FruitPanelView()
+                .environment(orchard)
+                .gameLanguage(settings.textLanguage)
+        }
+        Attachment(id: ElixirPanelView.attachmentID) {
+            ElixirPanelView()
+                .environment(orchard)
+                .gameLanguage(settings.textLanguage)
+        }
+        Attachment(id: TreeHintView.attachmentID) {
+            TreeHintView()
+                .environment(story)
+                .environment(orchard)
+                .gameLanguage(settings.textLanguage)
+        }
     }
 }
 
