@@ -27,6 +27,15 @@ final class GameSettings {
         didSet { defaults.set(textLanguage?.rawValue, forKey: Key.textLanguage) }
     }
 
+    /// Captions for the dragon's sounds on the island (`SoundCaptionView`): nil follows visionOS's own Closed Captions
+    /// setting, true or false is the player's choice in the game.
+    var soundCaptions: Bool? {
+        didSet { defaults.set(soundCaptions, forKey: Key.soundCaptions) }
+    }
+
+    /// Whether the dragon's sounds are captioned, with visionOS's Closed Captions setting `systemCaptions`.
+    func showsSoundCaptions(systemCaptions: Bool) -> Bool { soundCaptions ?? systemCaptions }
+
     @ObservationIgnored private let defaults: UserDefaults
 
     private enum Key {
@@ -34,11 +43,16 @@ final class GameSettings {
         static let narratorVoice = "isNarratorVoiceOn"
         static let playsWithTaps = "playsWithTaps"
         static let textLanguage = "textLanguage"
+        static let soundCaptions = "soundCaptions"
     }
 
     /// `defaults`: the app's own; tests pass theirs.
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        // Into its storage, not through `soundCaptions`: an optional is already set (to nil) here, so `@Observable`
+        // would route the assignment through `didSet` and save the value just read.
+        // `bool(forKey:)` once it is set: it also reads a launch argument's YES or NO.
+        _soundCaptions = defaults.object(forKey: Key.soundCaptions) == nil ? nil : defaults.bool(forKey: Key.soundCaptions)
         isMusicOn = defaults.object(forKey: Key.music) as? Bool ?? true
         isNarratorVoiceOn = defaults.object(forKey: Key.narratorVoice) as? Bool ?? true
         playsWithTaps = defaults.bool(forKey: Key.playsWithTaps)

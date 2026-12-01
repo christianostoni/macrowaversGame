@@ -23,6 +23,94 @@
         }
       }
     },
+    "[the dragon growls]" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[der Drache knurrt]"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[اژدها می‌غرد]"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[il drago ringhia]"
+          }
+        }
+      }
+    },
+    "[the dragon roars]" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[der Drache brüllt]"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[اژدها نعره می‌کشد]"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[il drago ruggisce]"
+          }
+        }
+      }
+    },
+    "[the dragon swoops]" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[der Drache stößt herab]"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[اژدها شیرجه می‌زند]"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[il drago piomba giù]"
+          }
+        }
+      }
+    },
+    "[the dragon thrashes]" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[der Drache windet sich]"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[اژدها به خود می‌پیچد]"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[il drago si dimena]"
+          }
+        }
+      }
+    },
     "A gem for the elixir!" : {
       "localizations" : {
         "de" : {
@@ -1647,6 +1735,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Audio"
+          }
+        }
+      }
+    },
+    "Sound Captions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geräusch-Untertitel"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زیرنویس صداها"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Didascalie dei suoni"
+          }
+        }
+      }
+    },
+    "Sound Captions show what the dragon's sounds say, with an arrow towards it. They follow Closed Captions in Accessibility until you change them here." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geräusch-Untertitel zeigen, was die Geräusche des Drachen bedeuten, mit einem Pfeil zu ihm hin. Sie folgen den Untertiteln für Hörgeschädigte in den Bedienungshilfen, bis du sie hier änderst."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زیرنویس صداها نشان می‌دهد صداهای اژدها چه می‌گویند، با پیکانی به سوی آن. تا وقتی اینجا تغییرشان ندهی، از زیرنویس‌های دسترس‌پذیری پیروی می‌کنند."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le didascalie dei suoni dicono cosa significano i suoni del drago, con una freccia verso di lui. Seguono i sottotitoli per non udenti di Accessibilità finché non le cambi qui."
           }
         }
       }
