@@ -17,6 +17,12 @@
             "value" : "Your hands turn the fruit, chop the pineapple and snap their fingers to brew the elixir. On the ride, they steer the dragon, and a snap breathes its fire."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دست‌هایت میوه‌ها را می‌چرخانند، آناناس را قاچ می‌کنند و با بشکن اکسیر را می‌سازند. در پرواز، اژدها را هدایت می‌کنند و با یک بشکن آتش می‌دمد."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",

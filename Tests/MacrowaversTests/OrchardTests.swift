@@ -390,6 +390,13 @@ struct FruitPanelLinesTests {
         #expect(lines == ["Catch the worms! They burrow now and then,", "and get faster after each catch."])
     }
 
+    /// Persian has its own comma, and the break goes after it as after an English one.
+    @Test func aPersianHintSplitsAtItsOwnComma() {
+        // Without the Persian comma among the breaks, the cut falls nearer the middle, after "دست".
+        let lines = FruitPanelView.lines(of: "میوه را با هر دو دست بگیر، و آرام از هم بازش کن تا دانه\u{200C}ها بیرون بریزند.")
+        #expect(lines == ["میوه را با هر دو دست بگیر،", "و آرام از هم بازش کن تا دانه\u{200C}ها بیرون بریزند."])
+    }
+
     @Test func longHintKeepsEveryWordInTwoLines() {
         let hint = "Pinch a strip of the peel and pull it outwards and down. Peel all four."
         let lines = FruitPanelView.lines(of: hint)
