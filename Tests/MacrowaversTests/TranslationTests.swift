@@ -2,11 +2,11 @@ import Foundation
 import Testing
 @testable import Macrowavers
 
-/// The game's translations: every sentence of the string catalog has its Italian and German words, with the same
+/// The game's translations: every sentence of the string catalog has its Persian, Italian and German words, with the same
 /// numbers and names in them as the English one, and the hand-tracking request is asked in each language.
 struct TranslationTests {
     /// The languages translated so far, besides English.
-    private static let translated = ["it", "de"]
+    private static let translated = ["fa", "it", "de"]
 
     /// The string catalog as it is in the repository (the app holds it compiled).
     static func catalog() throws -> [String: [String: Any]] {
@@ -22,8 +22,8 @@ struct TranslationTests {
         text.matches(of: /%(?:\d+\$)?(lld|ld|d|@)/).map { String($0.output.1) }.sorted()
     }
 
-    @Test func theGameIsToldInEnglishItalianAndGerman() {
-        #expect(GameLanguage.offered(from: Bundle.main.localizations) == [.english, .italian, .german])
+    @Test func theGameIsToldInEnglishPersianItalianAndGerman() {
+        #expect(GameLanguage.offered(from: Bundle.main.localizations) == [.english, .persian, .italian, .german])
     }
 
     @Test(arguments: translated)
@@ -45,6 +45,9 @@ struct TranslationTests {
         let found = 2
         #expect(GameLanguage.german.locale.words("Elixir \(found)/\(3)") == "Elixier 2/3")
         #expect(GameLanguage.italian.locale.words("Worms caught: \(found)/\(5)") == "Vermi presi: 2/5")
+        // Persian writes its own digits.
+        #expect(GameLanguage.persian.locale.words("Start") == "آغاز")
+        #expect(GameLanguage.persian.locale.words("Elixir \(found)/\(3)") == "اکسیر ۲/۳")
     }
 
     @Test(arguments: translated)

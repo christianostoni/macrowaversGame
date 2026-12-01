@@ -69,7 +69,8 @@ struct FruitPanelView: View {
         var length = 0
         for index in words.indices.dropLast() {
             length += words[index].count + 1
-            let breaks = [".", ":", "!", ","].contains(words[index].last.map(String.init) ?? "")
+            // The sentence's breaks, Persian's own comma among them.
+            let breaks = [".", ":", "!", ",", "،"].contains(words[index].last.map(String.init) ?? "")
             let score = abs(length - middle) - (breaks ? 12 : 0)
             if best.map({ score < $0.score }) ?? true { best = (index + 1, score) }
         }

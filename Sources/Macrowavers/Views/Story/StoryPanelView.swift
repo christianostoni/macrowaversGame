@@ -78,6 +78,7 @@ struct StoryPageCard<Footer: View>: View {
     let lines: [String]
     let isChapter: Bool
     @ViewBuilder let footer: Footer
+    @Environment(\.layoutDirection) private var layoutDirection
 
     var body: some View {
         VStack(spacing: 8) {
@@ -107,7 +108,9 @@ struct StoryPageCard<Footer: View>: View {
                         // In capitals, by the rules of the language it is in.
                         .textCase(.uppercase)
                         .font(.system(size: 13, weight: .bold, design: .serif))
-                        .tracking(4.4)
+                        // Spaced capitals in a left-to-right language. Persian's letters are joined: spaced, they
+                        // were stretched apart.
+                        .tracking(layoutDirection == .rightToLeft ? 0 : 4.4)
                         .foregroundStyle(StoryPageCardStyle.gold)
                 } else {
                     Text(title)

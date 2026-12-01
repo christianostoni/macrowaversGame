@@ -9,6 +9,12 @@
             "value" : "%1$lld von %2$lld Herzen"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld از %2$lld قلب"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23,6 +29,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ein Edelstein für das Elixier!"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گوهری برای اکسیر!"
           }
         },
         "it" : {
@@ -41,6 +53,12 @@
             "value" : "Ein Tippen zerteilt die Ananas und braut das Elixier, und auf dem Ritt fliegt der Drache von selbst. Das Spiel fragt nicht, ob es deine Hände erfassen darf."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "با یک ضربه آناناس قاچ و اکسیر ساخته می‌شود، و در پرواز اژدها خودش پرواز می‌کند. بازی اجازهٔ دنبال کردن دست‌هایت را نمی‌خواهد."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -55,6 +73,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Info"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "درباره"
           }
         },
         "it" : {
@@ -73,6 +97,12 @@
             "value" : "Alle drei Edelsteine gefunden!"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هر سه گوهر پیدا شد!"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -87,6 +117,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "und nur geduldige Hände können lösen, was er verknotet hat."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "و تنها دستی شکیبا گره‌هایش را می‌گشاید."
           }
         },
         "it" : {
@@ -105,6 +141,12 @@
             "value" : "App-Symbol"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نماد برنامه"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -119,6 +161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bist du bereit?"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آماده‌ای؟"
           }
         },
         "it" : {
@@ -137,6 +185,12 @@
             "value" : "Beginnt Kapitel II"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل دوم را آغاز می‌کند"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -151,6 +205,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schwarzer Drache"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اژدهای سیاه"
           }
         },
         "it" : {
@@ -169,6 +229,12 @@
             "value" : "Doch ein Dämon wollte dieses Licht."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اما دیوی آن نور را می‌خواست."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -183,6 +249,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Doch ein Kind aus dem Geschlecht des Königs überlebte, und erfuhr es nie."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اما یکی از فرزندان شاه زنده ماند، و خود هرگز ندانست."
           }
         },
         "it" : {
@@ -201,6 +273,12 @@
             "value" : "Fang die Würmer! Sie sind listig und werden schnell."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کرم‌ها را بگیر! زیرک‌اند و تند می‌شوند."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -215,6 +293,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kapitel I"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل یکم"
           }
         },
         "it" : {
@@ -233,6 +317,12 @@
             "value" : "Kapitel II"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فصل دوم"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -247,6 +337,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kind des Königs, ich bringe dich in Sicherheit."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فرزند شاه، تو را به جای امن می‌برم."
           }
         },
         "it" : {
@@ -265,6 +361,12 @@
             "value" : "Wählt das Symbol der App in der Home-Ansicht"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نماد برنامه را در صفحهٔ خانه انتخاب می‌کند"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -279,6 +381,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zerteile die Ananas mit offener Hand."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آناناس را با کف دست باز قاچ کن."
           }
         },
         "it" : {
@@ -297,6 +405,12 @@
             "value" : "Schließt den Tipp"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "راهنما را می‌بندد"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -311,6 +425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Weiter"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامه"
           }
         },
         "it" : {
@@ -329,6 +449,12 @@
             "value" : "Setzt die Geschichte fort"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "داستان را ادامه می‌دهد"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -343,6 +469,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elixier brauen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اکسیر را بساز"
           }
         },
         "it" : {
@@ -361,6 +493,12 @@
             "value" : "Mitwirkende"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سازندگان"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -375,6 +513,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fertig"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمام"
           }
         },
         "it" : {
@@ -393,6 +537,12 @@
             "value" : "Zieh am Papier, um in deinem Tempo zu lesen"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کاغذ را بکش تا با آهنگ خودت بخوانی"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -407,6 +557,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schieb die Kerne zum Spaß herum."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دانه‌ها را برای سرگرمی این‌سو و آن‌سو بکش."
           }
         },
         "it" : {
@@ -425,6 +581,12 @@
             "value" : "Iss die Früchte. Drück die Hörner nach vorn, um schneller zu fliegen."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "میوه‌ها را بخور. شاخ‌ها را به جلو هل بده تا تندتر پرواز کنی."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -439,6 +601,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elixier %1$lld/%2$lld"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اکسیر %1$lld/%2$lld"
           }
         },
         "it" : {
@@ -457,6 +625,12 @@
             "value" : "Jede Frucht verbirgt einen Edelstein."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هر میوه گوهری در خود پنهان دارد."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -471,6 +645,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jede Frucht verbirgt einen Edelstein. Finde noch %lld."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هر میوه گوهری پنهان دارد. %lld گوهر دیگر پیدا کن."
           }
         },
         "it" : {
@@ -489,6 +669,12 @@
             "value" : "Füttere den Drachen noch einmal."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دوباره به اژدها خوراک بده."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -503,6 +689,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Füttere den Drachen mit den richtigen Pflanzen."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "به اژدها گیاهان درست را بخوران."
           }
         },
         "it" : {
@@ -521,6 +713,12 @@
             "value" : "Finde drei, um das Elixier für den Drachen zu brauen."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سه گوهر پیدا کن تا اکسیر اژدها را بسازی."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -535,6 +733,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Frische Orangenspalten!"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پره‌های تازهٔ پرتقال!"
           }
         },
         "it" : {
@@ -553,6 +757,12 @@
             "value" : "Gesten"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حرکت‌های دست"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -567,6 +777,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Havā-tō dāram: Ich halte dir den Rücken frei"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هواتو دارم"
           }
         },
         "it" : {
@@ -585,6 +801,12 @@
             "value" : "Die Früchte konnte er nicht nehmen, also verfluchte er den Drachen:"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "چون نتوانست میوه‌ها را برباید، اژدها را نفرین کرد:"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -599,6 +821,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Er jagte die Familie des Königs, bis die Welt sie vergaß."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خاندان شاه را چنان از میان برد که جهان نامشان را از یاد برد."
           }
         },
         "it" : {
@@ -617,6 +845,12 @@
             "value" : "Endlich zu Hause"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سرانجام در خانه"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -631,6 +865,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ich bin bereit"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آماده‌ام"
           }
         },
         "it" : {
@@ -649,6 +889,12 @@
             "value" : "Verlässt der Drache den Baum, zieht sich sein Körper enger zusammen, und sein Herz wird zorniger."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اگر اژدها از درخت دور شود، تنش گره‌خورده‌تر و دلش خشمگین‌تر می‌شود."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -663,6 +909,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seine Früchte trugen das Licht gefallener Sterne. Und heilende Kräfte."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "میوه‌هایش نور ستارگان فروافتاده را در خود داشت. و نیروی درمان."
           }
         },
         "it" : {
@@ -681,6 +933,12 @@
             "value" : "Sprache"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زبان"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -695,6 +953,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wird geladen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال بارگذاری"
           }
         },
         "it" : {
@@ -713,6 +977,12 @@
             "value" : "Wird geladen …"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال بارگذاری…"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -727,6 +997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vor langer Zeit pflanzte ein König einen Baum auf einer Insel, die zwischen Erde und Himmel schwebte."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روزگاری، شاهی بر جزیره‌ای شناور میان زمین و آسمان درختی کاشت."
           }
         },
         "it" : {
@@ -745,6 +1021,12 @@
             "value" : "Gemacht von Macrowavers, einem Team aus studentischen Entwicklern und Designern, nach einem persischen Märchen."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ساختهٔ Macrowavers، گروهی از دانشجویان برنامه‌نویس و طراح، برپایهٔ افسانه‌ای پارسی."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -759,6 +1041,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Musik"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موسیقی"
           }
         },
         "it" : {
@@ -777,6 +1065,12 @@
             "value" : "Musik, Stimme des Erzählers, Gesten, App-Symbol und die Seiten des Spiels"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موسیقی، صدای راوی، حرکت‌های دست، نماد برنامه و صفحه‌های بازی"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -791,6 +1085,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stimme des Erzählers"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صدای راوی"
           }
         },
         "it" : {
@@ -809,6 +1109,12 @@
             "value" : "Erzähler: %@"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "راوی: %@"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -823,6 +1129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keine Bananen! Der Drache spuckt sie aus: Verschwende keine Zeit."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موز نه! اژدها تفش می‌کند: وقتت را هدر نده."
           }
         },
         "it" : {
@@ -841,6 +1153,12 @@
             "value" : "Es war einmal, es war keinmal."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یکی بود، یکی نبود."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -855,6 +1173,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nur ein Elixier aus den Früchten des Baumes kann den Fluch mildern,"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنها اکسیری که از میوه‌های همین درخت ساخته شود نفرین را نرم می‌کند،"
           }
         },
         "it" : {
@@ -873,6 +1197,12 @@
             "value" : "In dieser nur Würmer."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در این یکی فقط کرم است."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -887,6 +1217,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wird in Safari geöffnet"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در سافاری باز می‌شود"
           }
         },
         "it" : {
@@ -905,6 +1241,12 @@
             "value" : "Öffnet die schwebende Insel und beginnt die Geschichte"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جزیرهٔ شناور را باز و داستان را آغاز می‌کند"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -919,6 +1261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geduld ist bitter, aber ihre Frucht ist süß."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صبر تلخ است، ولیکن بَرِ شیرین دارد."
           }
         },
         "it" : {
@@ -937,6 +1285,12 @@
             "value" : "Greif einen Streifen und schäl die ganze Banane."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نواری را با دو انگشت بگیر و همهٔ موز را پوست بکن."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -951,6 +1305,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Greif den Lichtring und fahr an ihm entlang, um die Frucht zu drehen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حلقهٔ نور را با دو انگشت بگیر و دورش بلغزان تا میوه بچرخد"
           }
         },
         "it" : {
@@ -969,6 +1329,12 @@
             "value" : "Greif eine Frucht, um sie zu pflücken"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "با دو انگشت میوه‌ای بچین"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -983,6 +1349,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mit Tippen spielen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بازی با ضربه"
           }
         },
         "it" : {
@@ -1001,6 +1373,12 @@
             "value" : "Vergiftete Früchte zerbrechen zwei Stücke der Shamseh! Weich ihnen aus oder schnipp mit den Fingern, um sie zu zerstören."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "میوه‌های زهرآلود دو تکه از شمسه را می‌شکنند! از آن‌ها دوری کن، یا بشکن بزن تا نابودشان کنی."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1015,6 +1393,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vergiftet! Die Shamseh hat zwei Glasstücke verloren."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زهر! شمسه دو تکه شیشه از دست داد."
           }
         },
         "it" : {
@@ -1033,6 +1417,12 @@
             "value" : "Datenschutzrichtlinie"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سیاست حریم خصوصی"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1047,6 +1437,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mit beiden Händen auseinanderziehen."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "با هر دو دست از هم بازش کن."
           }
         },
         "it" : {
@@ -1065,6 +1461,12 @@
             "value" : "Zieh die Schriftrolle nach unten, um sie zu öffnen"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طومار را پایین بکش تا باز شود"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1079,6 +1481,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zieh, um den Apfel zu öffnen."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بکش تا سیب باز شود."
           }
         },
         "it" : {
@@ -1097,6 +1505,12 @@
             "value" : "Heb oder senk die Arme, um zu steigen oder abzutauchen.\nBeweg sie zur Seite, um zu wenden."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دست‌هایت را بالا یا پایین ببر تا اوج بگیری یا شیرجه بزنی.\nبه یک سو ببرشان تا بچرخی."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1111,6 +1525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Roter Drache"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اژدهای سرخ"
           }
         },
         "it" : {
@@ -1129,6 +1549,12 @@
             "value" : "Lenk den Drachen an den Hörnern"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اژدها را با شاخ‌هایش بران"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1143,6 +1569,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einstellungen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنظیمات"
           }
         },
         "it" : {
@@ -1161,6 +1593,12 @@
             "value" : "Geschichte überspringen"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رد شدن از داستان"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1175,6 +1613,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schnipp mit den Fingern, um das Elixier zu brauen."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بشکن بزن تا اکسیر ساخته شود."
           }
         },
         "it" : {
@@ -1193,6 +1637,12 @@
             "value" : "Ton"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صدا"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1207,6 +1657,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Starten"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آغاز"
           }
         },
         "it" : {
@@ -1225,6 +1681,12 @@
             "value" : "Steindrache"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اژدهای سنگی"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1239,6 +1701,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Support"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پشتیبانی"
           }
         },
         "it" : {
@@ -1257,6 +1725,12 @@
             "value" : "Tippe auf einen Edelstein, um das Elixier zu brauen."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی یک گوهر ضربه بزن تا اکسیر ساخته شود."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1271,6 +1745,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tippe darauf, um sie aufzuschneiden."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رویش ضربه بزن تا باز شود."
           }
         },
         "it" : {
@@ -1289,6 +1769,12 @@
             "value" : "Zum Fortfahren tippen"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برای ادامه ضربه بزن"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1303,6 +1789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tippe auf „Elixier brauen“."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی «اکسیر را بساز» ضربه بزن."
           }
         },
         "it" : {
@@ -1321,6 +1813,12 @@
             "value" : "Text"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متن"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1335,6 +1833,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Danke"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سپاس"
           }
         },
         "it" : {
@@ -1353,6 +1857,12 @@
             "value" : "Danke, dass du mit ihm geflogen bist."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سپاس که همراهش پرواز کردی."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1367,6 +1877,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Dämon glaubte, es gebe keine Hände mehr, die die Früchte pflücken könnten."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دیو می‌پنداشت دستی نمانده است که میوه‌ها را بچیند."
           }
         },
         "it" : {
@@ -1385,6 +1901,12 @@
             "value" : "Der Drache ist satt! Glückwunsch"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اژدها سیر شد! آفرین"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1399,6 +1921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Drache ist satt, und der Fluch ist gebrochen."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اژدها سیر است و نفرین شکسته شد."
           }
         },
         "it" : {
@@ -1417,6 +1945,12 @@
             "value" : "Das Elixier braut sich."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اکسیر در حال ساخته شدن است."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1431,6 +1965,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ende"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پایان"
           }
         },
         "it" : {
@@ -1449,6 +1989,12 @@
             "value" : "Die letzte Stufe: Die Früchte fliehen!"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "واپسین: میوه‌ها می‌گریزند!"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1463,6 +2009,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das Gift hat die Shamseh zerschlagen!"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زهر شمسه را درهم شکست!"
           }
         },
         "it" : {
@@ -1481,6 +2033,12 @@
             "value" : "Das Gift hat gesiegt"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زهر پیروز شد"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1495,6 +2053,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das Glas der Shamseh ist zerbrochen."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شیشهٔ شمسه شکسته است."
           }
         },
         "it" : {
@@ -1513,6 +2077,12 @@
             "value" : "Die Untertitel der Geschichte erscheinen auch ohne die Stimme des Erzählers."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زیرنویس‌های داستان بی صدای راوی هم نمایش داده می‌شوند."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1527,6 +2097,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Baum erinnert sich an dich."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "درخت تو را به یاد دارد."
           }
         },
         "it" : {
@@ -1545,6 +2121,12 @@
             "value" : "Die Wörter auf den Seiten des Spiels und die Untertitel der Geschichte."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "واژه‌های صفحه‌های بازی و زیرنویس‌های داستان."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1559,6 +2141,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese kommt zurück an den Baum."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این یکی به درخت بازمی‌گردد."
           }
         },
         "it" : {
@@ -1577,6 +2165,12 @@
             "value" : "Um ihn zu bewachen, rief der König einen alten Freund: einen Drachen des Himmels."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شاه نگهبانی درخت را به دوستی دیرین سپرد: اژدهایی از آسمان."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1591,6 +2185,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nochmal versuchen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دوباره بکوش"
           }
         },
         "it" : {
@@ -1609,6 +2209,12 @@
             "value" : "Version"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخه"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1623,6 +2229,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sprache der Vision Pro"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زبان Vision Pro"
           }
         },
         "it" : {
@@ -1641,6 +2253,12 @@
             "value" : "Gefangene Würmer: %1$lld/%2$lld"
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کرم‌های گرفته‌شده: %1$lld/%2$lld"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1655,6 +2273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Du hast schon drei Edelsteine: Brau zuerst das Elixier."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سه گوهر داری: نخست اکسیر را بساز."
           }
         },
         "it" : {
@@ -1673,6 +2297,12 @@
             "value" : "Diesen Edelstein hast du schon. Zurück an den Baum damit."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این گوهر را پیش‌تر برداشته‌ای. به درخت بازمی‌گردد."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1687,6 +2317,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Du musst keine Angst haben."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نیازی نیست بترسی."
           }
         },
         "it" : {
@@ -1705,6 +2341,12 @@
             "value" : "Du hast mich vom Fluch des Dämons befreit."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرا از نفرین دیو رها کردی."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1721,6 +2363,12 @@
             "value" : "Igitt! Keine Bananen."
           }
         },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اَه! موز نه."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1735,6 +2383,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "„Kreise für immer um den Baum. Verlässt du ihn, wirst du dich nicht mehr rühren können.“"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«تا ابد گرد این درخت بچرخ؛ اگر رهایش کنی، دیگر توان جنبیدن نخواهی داشت.»"
           }
         },
         "it" : {
