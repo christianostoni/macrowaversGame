@@ -466,6 +466,10 @@ story's pages, answers, subtitles and icon names can all be looked up.
 has its Persian, Italian and German words with the same numbers in them (Persian digits in Persian); the
 hand-tracking request is asked in each language.
 
+`GentleRideTests.swift`: with Reduce Motion, pushing the horns never speeds the sky up, a full turn and a full dive
+are three quarters as strong, and a turn builds up more slowly; in the feast the aim helps from farther, the fruit
+never dodge, and they appear nearer the flight line.
+
 `SoundCaptionTests.swift`: each change of the dragon makes its sound once (the growl as it grows restless, each move
 of its fit, the swoop), every sound has its caption, a dragon in view gets no arrow and one out of view is pointed
 at, an old caption going away leaves the new one, and captions follow visionOS until the player chooses (a launch
@@ -554,6 +558,19 @@ gaze, for 2.5 s; when the dragon was out of view it has an arrow towards it (lef
   player turns **Sound Captions** on or off in Settings (`GameSettings.soundCaptions`, nil until then).
 - **Not captioned:** the ride's sounds, each already said in words (a banana refused, poison, a new stage, the feast
   lost or won), and the fruit's, which follow the player's own hands in front of them.
+
+## Reduce Motion
+
+On the ride the player sits still while the whole sky moves around them. With Reduce Motion on (the headset's
+accessibility setting, read live by `DragonRideView` into `RideStatus.reducesMotion`), the ride is gentler
+(`DragonRide.reducesMotion`): no speed boost (always cruising, 3 m/s), turns and dives three quarters as strong
+(`Settings.gentleStrength`) and slower to build (`gentleResponsiveness`); the steering is the same. So the late
+fruit stay within reach of those turns, the feast helps too (`DragonFeast.Settings.gentleSide`, `gentleExtraPull`):
+the fruit appear within 4 m of the flight line instead of 6.5, the aim draws them in from 1.5 m farther, and they
+never dodge. (At half-strength turns, tried on the headset, the steering felt hard and fruit were missed.) The finale has
+no rush of light streaking at the player, only the light at the medallion's heart brightening, and the feast's words
+fade in instead of popping. The dragon's own banking and swaying stay: they move the dragon, never the view. The
+title's writing, the ring lights and the loading dragon already stood still with it.
 
 ## Settings
 

@@ -76,6 +76,10 @@ struct DragonRide {
         static let weakSway: Float = 0.22
         /// The dark arrival: a glow comes out of the dark (s), then the dragon appears under the player.
         static let arrivalDuration: Float = 3.5
+        /// Reduce Motion (`reducesMotion`): turns and dives this strong, and the flight follows the hands this much
+        /// more slowly.
+        static let gentleStrength: Float = 0.75
+        static let gentleResponsiveness: Float = 0.6
     }
 
     // MARK: - State
@@ -98,6 +102,10 @@ struct DragonRide {
 
     /// Where the dragon flies on its own (a direction, sky space), whatever the hands do: the finale.
     var destination: SIMD3<Float>?
+
+    /// Reduce Motion (the player's accessibility setting): the sky around the player never lurches. No speed boost,
+    /// turns and dives `Settings.gentleStrength` as strong and slower to build; the steering is the same.
+    var reducesMotion = false
 
     /// The player holds the horns (both hands pinching, after the arrival).
     var isHolding: Bool { rest != nil }
@@ -125,15 +133,18 @@ struct DragonRide {
                          weakness: Float = 0) {
         time += deltaTime
         let steering = steering(left: left, right: right, isHandTrackingAvailable: isHandTrackingAvailable)
-        let amount = 1 - exp(-deltaTime * Settings.responsiveness)
+        let strength = reducesMotion ? Settings.gentleStrength : 1
+        let responsiveness = Settings.responsiveness * (reducesMotion ? Settings.gentleResponsiveness : 1)
+        let amount = 1 - exp(-deltaTime * responsiveness)
 
         // Right turn = heading turns clockwise seen from above = yaw decreases.
-        turnRate += (-steering.turn * Settings.maxTurnRate - turnRate) * amount
+        turnRate += (-steering.turn * Settings.maxTurnRate * strength - turnRate) * amount
         yaw += turnRate * deltaTime
-        pitch += (steering.climb * Settings.maxPitch - pitch) * amount
+        pitch += (steering.climb * Settings.maxPitch * strength - pitch) * amount
         let sway = Settings.weakSway * weakness * sin(time * 3)
         bank += (steering.turn * Settings.maxBank + sway - bank) * amount
-        let targetSpeed = (Settings.cruiseSpeed + steering.boost * (Settings.boostSpeed - Settings.cruiseSpeed))
+        let boost = reducesMotion ? 0 : steering.boost
+        let targetSpeed = (Settings.cruiseSpeed + boost * (Settings.boostSpeed - Settings.cruiseSpeed))
             * (1 - Settings.weakSlowdown * weakness)
         speed += (targetSpeed - speed) * amount
         position += forward * speed * deltaTime

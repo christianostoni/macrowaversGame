@@ -17,6 +17,9 @@ final class RideStatus {
     var canSteer = false
     /// Both hands hold the horns.
     var isHolding = false
+    /// The player's Reduce Motion setting (`DragonRideView`): a gentler ride (`DragonRide.reducesMotion`) and a finale
+    /// without its rush of light.
+    var reducesMotion = false
 }
 
 /// The ride on the dragon's back (`DragonRide`), drawn around the player: the dragon under them, a glow that brings
@@ -187,6 +190,7 @@ struct DragonRideSystem: System {
             let snapped = Self.readSnap(&state)
             let (left, right) = Self.steeringHands(&state, root: root, snapped: snapped)
             state.ride.holdHorns(left: left, right: right)
+            state.ride.reducesMotion = state.status.reducesMotion
             state.ride.update(deltaTime: deltaTime, left: left, right: right,
                               isHandTrackingAvailable: state.hands.isTracking, weakness: state.feast?.weakness ?? 0)
             // A snap, or a tap on the sky (without hand tracking).

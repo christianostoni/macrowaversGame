@@ -33,7 +33,8 @@ extension DragonRideSystem {
         state.approachTime = elapsed
         let flight = min(elapsed / finaleFlight, 1)
         state.shamsehSky.approach = flight
-        let rush = step == .epilogue ? 0 : 900 * Elixir.smoothstep(from: 0, to: 0.4, flight)
+        // Reduce Motion: no light rushing at the player, only the light at the heart brightening.
+        let rush = step == .epilogue || state.status.reducesMotion ? 0 : 900 * Elixir.smoothstep(from: 0, to: 0.4, flight)
         state.rush.components[ParticleEmitterComponent.self]?.mainEmitter.birthRate = rush
         state.flash.isEnabled = flight > 0.75
         state.flash.components.set(OpacityComponent(opacity: Elixir.smoothstep(from: 0.8, to: 1, flight)))
