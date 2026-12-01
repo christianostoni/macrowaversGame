@@ -49,13 +49,14 @@ enum StoryStep: Equatable, CaseIterable {
         /// Tapping the text goes to the next page.
         case tap
         /// An explicit answer to the page's question (its button label).
-        case answer(String)
+        case answer(LocalizedStringResource)
     }
 
-    /// A page of text: a short title (none when empty) and its lines.
+    /// A page of text: a short title (some pages have none) and its lines. Words to look up in the player's language
+    /// (`Locale.words`), in English here: the string catalog's keys.
     struct Page: Equatable {
-        let title: String
-        let lines: [String]
+        let title: LocalizedStringResource?
+        let lines: [LocalizedStringResource]
         let anchor: Anchor
         let advance: Advance
     }
@@ -76,7 +77,7 @@ enum StoryStep: Equatable, CaseIterable {
                  anchor: .dragon, advance: .answer("I'm Ready"))
         case .secondChapter:
             // Named while the ride loaded (`rideTitle`): only its goal, without a title.
-            Page(title: "", lines: ["Feed the dragon the right plants."], anchor: .viewer, advance: .tap)
+            Page(title: nil, lines: ["Feed the dragon the right plants."], anchor: .viewer, advance: .tap)
         case .feastFailed:
             Page(title: "The poison won", lines: ["The shamseh's glass is broken.", "Feed the dragon again."],
                  anchor: .viewer, advance: .answer("Try Again"))

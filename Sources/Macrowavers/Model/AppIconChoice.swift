@@ -18,7 +18,8 @@ enum AppIconChoice: String, CaseIterable, Identifiable {
         self == .stoneDragon ? nil : rawValue
     }
 
-    var title: String {
+    /// Its name, to look up in the player's language.
+    var title: LocalizedStringResource {
         switch self {
         case .stoneDragon: "Stone Dragon"
         case .redDragon: "Red Dragon"

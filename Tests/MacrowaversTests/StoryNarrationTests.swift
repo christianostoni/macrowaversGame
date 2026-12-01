@@ -12,7 +12,7 @@ struct StoryNarrationTests {
         #expect((cues.last?.start ?? .infinity) < StoryNarration.duration)
         #expect(StoryNarration.subtitle(at: -1) == nil)
         #expect(StoryNarration.subtitle(at: 0) == "Once there was, once there was not.")
-        #expect(StoryNarration.subtitle(at: 21)?.hasPrefix("He could not take the fruit") == true)
+        #expect(StoryNarration.subtitle(at: 21)?.key.hasPrefix("He could not take the fruit") == true)
         #expect(StoryNarration.subtitle(at: 51) == "The tree remembers you.")
         // The last words stay a moment after the voice, then go.
         #expect(StoryNarration.subtitle(at: StoryNarration.duration + 1) == cues.last?.text)
@@ -21,7 +21,7 @@ struct StoryNarrationTests {
 
     /// A king, not a Shah; a demon, not the Black Div: words not every player knows.
     @Test func theSubtitlesUseWordsEveryPlayerKnows() {
-        let text = StoryNarration.cues.map(\.text).joined(separator: " ")
+        let text = StoryNarration.cues.map(\.text.key).joined(separator: " ")
         #expect(text.contains("king") && text.contains("demon"))
         #expect(!text.contains("Shah") && !text.contains("Div"))
         #expect(StoryNarration.cues.contains { $0.start == StoryNarration.paintingTime && $0.text == "The tree remembers you." })

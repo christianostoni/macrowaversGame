@@ -298,7 +298,7 @@ struct DragonFeastTests {
         story.rideArrived()
         #expect(story.step == .secondChapter)
         // Named before the ride set off (`rideTitle`): its page is only the goal.
-        #expect(story.step.page?.title == "" && StoryStep.rideTitle.title == "Chapter II")
+        #expect(story.step.page != nil && story.step.page?.title == nil && StoryStep.rideTitle.title == "Chapter II")
         #expect(story.step.page?.lines == ["Feed the dragon the right plants."])
         story.advance()
         #expect(story.step == .feast)

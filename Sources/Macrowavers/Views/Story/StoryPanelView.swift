@@ -38,11 +38,16 @@ private struct StoryPageView: View {
     let page: StoryStep.Page
     let isChapter: Bool
     let advance: () -> Void
+    @Environment(\.locale) private var locale
 
     var body: some View {
         Button(action: advance) {
-            StoryPageCard(page: page, isChapter: isChapter) {
-                Label(hint, systemImage: "hand.tap")
+            StoryPageCard(page: page, in: locale, isChapter: isChapter) {
+                Label {
+                    Text(hint)
+                } icon: {
+                    Image(systemName: "hand.tap")
+                }
                     .font(.callout.weight(.medium))
                     .foregroundStyle(.secondary)
             }
@@ -54,7 +59,7 @@ private struct StoryPageView: View {
     }
 
     /// What tapping the page does: go on, or the page's own answer to its question.
-    private var hint: String {
+    private var hint: LocalizedStringResource {
         switch page.advance {
         case .tap: "Tap to continue"
         case .answer(let answer): answer
@@ -67,7 +72,10 @@ private struct StoryPageView: View {
 /// others have a serif title over their lines, in italic. Under the words, `footer`: the page's hint, or the ride's
 /// loading animation under chapter II's name (`DragonRideView`).
 struct StoryPageCard<Footer: View>: View {
-    let page: StoryStep.Page
+    /// Its title (some pages have none) and its lines, already in the player's language: a page of the story is
+    /// looked up on the way in (`init(page:in:)`), the fruit's panel cuts its own in two first.
+    let title: String?
+    let lines: [String]
     let isChapter: Bool
     @ViewBuilder let footer: Footer
 
@@ -93,20 +101,22 @@ struct StoryPageCard<Footer: View>: View {
     private var words: some View {
         VStack(spacing: 8) {
             // A page without a title is its lines alone.
-            if !page.title.isEmpty {
+            if let title {
                 if isChapter {
-                    Text(page.title.uppercased())
+                    Text(title)
+                        // In capitals, by the rules of the language it is in.
+                        .textCase(.uppercase)
                         .font(.system(size: 13, weight: .bold, design: .serif))
                         .tracking(4.4)
                         .foregroundStyle(StoryPageCardStyle.gold)
                 } else {
-                    Text(page.title)
+                    Text(title)
                         .font(.system(size: 30, weight: .bold, design: .serif))
                         .foregroundStyle(.primary)
                 }
             }
             VStack(spacing: 2) {
-                ForEach(page.lines, id: \.self) { line in
+                ForEach(lines, id: \.self) { line in
                     Text(line)
                         // One size on every page and panel, one line or two.
                         .font(.system(size: StoryPageCardStyle.lineSize, weight: .medium, design: .serif).italic())
@@ -119,6 +129,14 @@ struct StoryPageCard<Footer: View>: View {
         // Legible over any room, however bright.
         .shadow(color: .black.opacity(0.45), radius: 5, y: 2)
         .accessibilityElement(children: .combine)
+    }
+}
+
+extension StoryPageCard {
+    /// A page of the story, its words looked up in `locale`'s language (the view's own: `@Environment(\.locale)`).
+    init(page: StoryStep.Page, in locale: Locale, isChapter: Bool, @ViewBuilder footer: () -> Footer) {
+        self.init(title: page.title.map(locale.words), lines: page.lines.map(locale.words), isChapter: isChapter,
+                  footer: footer)
     }
 }
 

@@ -21,12 +21,19 @@ final class GameSettings {
         didSet { defaults.set(playsWithTaps, forKey: Key.playsWithTaps) }
     }
 
+    /// The language of the game's words (`GameLanguage`), the pages' and the subtitles': nil is the headset's own, the
+    /// one visionOS picks for the app.
+    var textLanguage: GameLanguage? {
+        didSet { defaults.set(textLanguage?.rawValue, forKey: Key.textLanguage) }
+    }
+
     @ObservationIgnored private let defaults: UserDefaults
 
     private enum Key {
         static let music = "isMusicOn"
         static let narratorVoice = "isNarratorVoiceOn"
         static let playsWithTaps = "playsWithTaps"
+        static let textLanguage = "textLanguage"
     }
 
     /// `defaults`: the app's own; tests pass theirs.
@@ -35,5 +42,6 @@ final class GameSettings {
         isMusicOn = defaults.object(forKey: Key.music) as? Bool ?? true
         isNarratorVoiceOn = defaults.object(forKey: Key.narratorVoice) as? Bool ?? true
         playsWithTaps = defaults.bool(forKey: Key.playsWithTaps)
+        textLanguage = defaults.string(forKey: Key.textLanguage).flatMap(GameLanguage.init)
     }
 }

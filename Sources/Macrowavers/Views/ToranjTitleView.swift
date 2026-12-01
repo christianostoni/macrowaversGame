@@ -47,7 +47,8 @@ struct ToranjTitleView: View {
             isWritten = false
         }
         .accessibilityElement()
-        .accessibilityLabel(Text("ترنج"))
+        // The game's name, as it is written: not a word to look up.
+        .accessibilityLabel(Text(verbatim: "ترنج"))
         .accessibilityAddTraits(.isHeader)
     }
 

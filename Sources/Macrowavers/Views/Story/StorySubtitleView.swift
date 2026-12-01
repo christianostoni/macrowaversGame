@@ -25,9 +25,9 @@ struct StorySubtitleView: View {
                     .padding(.vertical, 10)
                     // Dark enough to read over the scroll's light paper and its painting.
                     .background(.black.opacity(0.85), in: .rect(cornerRadius: 18))
-                    .id(subtitle)
+                    .id(subtitle.key)
                     .transition(.opacity)
-                    .accessibilityLabel("Narrator: \(subtitle)")
+                    .accessibilityLabel(Text("Narrator: \(Text(subtitle))"))
             }
         }
         .frame(width: 720)

@@ -1,3 +1,9 @@
 // Shared build settings, the base configuration of the project. Signing is optional: simulator builds need no
 // team. For device builds, copy Local.xcconfig.example to Local.xcconfig (gitignored) and set DEVELOPMENT_TEAM.
 #include? "Local.xcconfig"
+
+// The compiler lists the words the code shows (Text("…"), LocalizedStringResource…), and at each build Xcode keeps
+// the string catalog in step with them (Sources/Macrowavers/Resources/Localizable.xcstrings): a new sentence is
+// added to it, one the code no longer says is marked stale.
+SWIFT_EMIT_LOC_STRINGS = YES
+LOCALIZATION_PREFERS_STRING_CATALOGS = YES

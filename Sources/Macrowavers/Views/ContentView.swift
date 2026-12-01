@@ -18,6 +18,7 @@ struct ContentView: View {
 
     @Environment(UntangleViewModel.self) private var viewModel
     @Environment(StoryViewModel.self) private var story
+    @Environment(GameSettings.self) private var settings
     @Environment(\.openImmersiveSpace) private var openImmersiveSpace
     @Environment(\.dismissWindow) private var dismissWindow
     @Environment(\.pushWindow) private var pushWindow
@@ -66,6 +67,7 @@ struct ContentView: View {
             }
         }
         .padding(24)
+        .gameLanguage(settings.textLanguage)
         // A space is open and its world built (or the story already went on to the ride): the window steps aside,
         // also when it appears then (brought back by the system).
         .onChange(of: isInTheWay, initial: true) { _, isInTheWay in
@@ -114,4 +116,5 @@ struct ContentView: View {
     ContentView()
         .environment(UntangleViewModel())
         .environment(StoryViewModel())
+        .environment(GameSettings())
 }
