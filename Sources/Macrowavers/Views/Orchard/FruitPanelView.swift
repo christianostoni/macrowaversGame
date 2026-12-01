@@ -41,7 +41,6 @@ struct FruitPanelView: View {
             if let detail {
                 Label(detail.text, systemImage: detail.icon)
                     .monospacedDigit()
-                    .foregroundStyle(.secondary)
                     .contentTransition(.numericText())
                     .animation(.default, value: orchard.caughtWorms)
             }

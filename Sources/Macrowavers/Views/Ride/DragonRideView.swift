@@ -216,7 +216,6 @@ private struct RideTitleView: View {
                 } label: {
                     StoryPageCard(page: StoryStep.rideTitle, in: locale, isChapter: true) {
                         Label("Tap to continue", systemImage: "hand.tap")
-                            .foregroundStyle(.secondary)
                     }
                 }
                 .buttonStyle(.plain)
@@ -302,6 +301,7 @@ private struct FeastMessagesView: View {
 
     private var feast: FeastProgress { story.feast }
     @Environment(\.gameTextScale) private var textScale
+    @Environment(\.gameContrast) private var contrast
 
     var body: some View {
         ZStack {
@@ -312,6 +312,10 @@ private struct FeastMessagesView: View {
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 560 * textScale.panel)
                     .shadow(color: .black.opacity(0.6), radius: 6)
+                    // Increase Contrast or Reduce Transparency: on a dark backing, not over the bright sky alone.
+                    .padding(.horizontal, contrast.needsSolidBacking ? 22 * textScale.panel : 0)
+                    .padding(.vertical, contrast.needsSolidBacking ? 10 * textScale.panel : 0)
+                    .gameBacking(in: .capsule, contrast: contrast)
                     .transition(reduceMotion ? .opacity : .scale.combined(with: .opacity))
                     .id(message.key)
             }

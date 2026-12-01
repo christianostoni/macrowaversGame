@@ -284,6 +284,7 @@ Sources/Macrowavers/
 ├── Model/GameLanguage.swift             The languages the game is told in; `Locale.words` looks a sentence up
 ├── Views/GameLanguageEnvironment.swift  `.gameLanguage(_:)`: a view's words in the player's language
 ├── Views/GameTextScale.swift            Larger Text: how much the panels and their words grow
+├── Views/GameContrast.swift             Increase Contrast, Reduce Transparency: a dark backing behind the words
 ├── Model/Untangle/DragonSound.swift     The dragon's sounds, their captions, which sound when, where it came from
 ├── Views/Untangle/SoundCaptionView.swift  The dragon's sounds captioned under the gaze
 ├── Resources/Localizable.xcstrings      The string catalog: every sentence the player reads
@@ -466,6 +467,9 @@ story's pages, answers, subtitles and icon names can all be looked up.
 has its Persian, Italian and German words with the same numbers in them (Persian digits in Persian); the
 hand-tracking request is asked in each language.
 
+`GameContrastTests.swift`: the usual settings keep the clear glass; Increase Contrast or Reduce Transparency backs
+the words, dark enough for white words.
+
 `FinaleLightTests.swift`: the finale's light usually fills the view in under 2 s; dimmed it takes 3.5 s or more and
 stays soft; it never dims as the flight goes on.
 
@@ -582,6 +586,15 @@ it comes up in ~1.4 s at full brightness. With Dim Flashing Lights on (the heads
 live by `DragonRideView` into `RideStatus.dimsFlashingLights`) it comes up over ~4 s and stops at 60% (`FinaleLight`);
 the story's last page shows in it as usual. The snap hint's shimmer, the elixir's sparks and the dragon's fire were
 judged not flashing and stay as they are.
+
+## Contrast
+
+With Increase Contrast or Reduce Transparency on (the headset's accessibility settings, `GameContrast`), the game's
+words get a solid dark backing (85% black, as the subtitles'): behind the story cards' clear glass (the design
+team's frame stays), behind the feast's words over the sky, and behind the scroll's hints. The hints under the cards
+("Tap to continue", the fruit's, the tree's) turn from the see-through secondary style to solid white. With both off
+the cards keep their clear glass. The system's own glass panels (the orbit's label, the ride's hint, the loading
+panel) are left to the system.
 
 ## Settings
 
