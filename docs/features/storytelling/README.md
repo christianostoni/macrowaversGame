@@ -466,6 +466,9 @@ story's pages, answers, subtitles and icon names can all be looked up.
 has its Persian, Italian and German words with the same numbers in them (Persian digits in Persian); the
 hand-tracking request is asked in each language.
 
+`FinaleLightTests.swift`: the finale's light usually fills the view in under 2 s; dimmed it takes 3.5 s or more and
+stays soft; it never dims as the flight goes on.
+
 `GentleRideTests.swift`: with Reduce Motion, pushing the horns never speeds the sky up, a full turn and a full dive
 are three quarters as strong, and a turn builds up more slowly; in the feast the aim helps from farther, the fruit
 never dodge, and they appear nearer the flight line.
@@ -571,6 +574,14 @@ never dodge. (At half-strength turns, tried on the headset, the steering felt ha
 no rush of light streaking at the player, only the light at the medallion's heart brightening, and the feast's words
 fade in instead of popping. The dragon's own banking and swaying stay: they move the dragon, never the view. The
 title's writing, the ring lights and the loading dragon already stood still with it.
+
+## Dim Flashing Lights
+
+The finale's light, which fills the player's whole view at the medallion's heart, is the game's one flash: usually
+it comes up in ~1.4 s at full brightness. With Dim Flashing Lights on (the headset's accessibility setting, read
+live by `DragonRideView` into `RideStatus.dimsFlashingLights`) it comes up over ~4 s and stops at 60% (`FinaleLight`);
+the story's last page shows in it as usual. The snap hint's shimmer, the elixir's sparks and the dragon's fire were
+judged not flashing and stay as they are.
 
 ## Settings
 
