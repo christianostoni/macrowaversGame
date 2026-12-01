@@ -19,6 +19,7 @@ struct ContentView: View {
     @Environment(UntangleViewModel.self) private var viewModel
     @Environment(StoryViewModel.self) private var story
     @Environment(GameSettings.self) private var settings
+    @Environment(\.gameTextScale) private var textScale
     @Environment(\.openImmersiveSpace) private var openImmersiveSpace
     @Environment(\.dismissWindow) private var dismissWindow
     @Environment(\.pushWindow) private var pushWindow
@@ -28,7 +29,7 @@ struct ContentView: View {
             if viewModel.immersiveSpaceState == .closed {
                 VStack(spacing: 16) {
                     ToranjTitleView()
-                        .frame(height: Self.titleHeight)
+                        .frame(height: Self.titleHeight * textScale.panel)
                         // Room to breathe between the name and Start.
                         .padding(.bottom, 64)
                     // As wide as the name above it.
@@ -41,7 +42,7 @@ struct ContentView: View {
                     }
                     .buttonBorderShape(.capsule)
                     .controlSize(.large)
-                    .frame(width: Self.titleWidth)
+                    .frame(width: Self.titleWidth * textScale.panel)
                     .accessibilityHint("Opens the floating island and begins the story")
                     // Start's twin, without its ring light: that stays Start's alone.
                     Button {
@@ -52,7 +53,7 @@ struct ContentView: View {
                     }
                     .buttonBorderShape(.capsule)
                     .controlSize(.large)
-                    .frame(width: Self.titleWidth)
+                    .frame(width: Self.titleWidth * textScale.panel)
                     .padding(.top, 8)
                     .accessibilityHint("Music, the narrator's voice, gestures, the app icon and the game's pages")
                 }
@@ -67,6 +68,8 @@ struct ContentView: View {
             }
         }
         .padding(24)
+        // Larger Text: the name and the buttons grow together (`GameTextScale`).
+        .gameTextSizeLimit()
         .gameLanguage(settings.textLanguage)
         // A space is open and its world built (or the story already went on to the ride): the window steps aside,
         // also when it appears then (brought back by the system).

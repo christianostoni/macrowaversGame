@@ -30,7 +30,6 @@ struct TreeHintView: View {
                     page
                 }
                 .buttonStyle(.plain)
-                .contentShape(.hoverEffect, .rect(cornerRadius: StoryPageCardStyle.cornerRadius))
                 .hoverEffect(.highlight)
                 .transition(.opacity)
                 .accessibilityHint("Closes the tip")
@@ -44,7 +43,6 @@ struct TreeHintView: View {
     private var page: some View {
         StoryPageCard(page: Self.words, in: locale, isChapter: false) {
             Label("Pinch to pick a fruit", systemImage: "hand.pinch")
-                .font(.callout.weight(.medium))
                 .foregroundStyle(.secondary)
         }
     }

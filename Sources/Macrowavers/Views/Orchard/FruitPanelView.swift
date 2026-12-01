@@ -40,7 +40,7 @@ struct FruitPanelView: View {
         StoryPageCard(title: title, lines: Self.lines(of: hint), isChapter: false) {
             if let detail {
                 Label(detail.text, systemImage: detail.icon)
-                    .font(.callout.weight(.medium).monospacedDigit())
+                    .monospacedDigit()
                     .foregroundStyle(.secondary)
                     .contentTransition(.numericText())
                     .animation(.default, value: orchard.caughtWorms)

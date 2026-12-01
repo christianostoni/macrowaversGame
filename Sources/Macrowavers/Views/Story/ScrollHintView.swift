@@ -10,6 +10,7 @@ struct ScrollHintView: View {
     static let size = CGSize(width: 900, height: 160)
 
     let scroll: StoryScroll
+    @Environment(\.gameTextScale) private var textScale
 
     private enum Hint: Equatable {
         case open, read, carryOn
@@ -27,7 +28,7 @@ struct ScrollHintView: View {
         VStack {
             ZStack {
                 if let hint {
-                    VStack(spacing: 14) {
+                    VStack(spacing: 14 * textScale.panel) {
                         switch hint {
                         case .open:
                             Label("Pull the scroll down to open it", systemImage: "hand.draw")
@@ -46,7 +47,7 @@ struct ScrollHintView: View {
                             }
                             .buttonBorderShape(.capsule)
                             .controlSize(.large)
-                            .frame(width: ContentView.titleWidth)
+                            .frame(width: ContentView.titleWidth * textScale.panel)
                         }
                         if hint != .carryOn {
                             // The same, smaller and quieter: it is not the way on.
@@ -66,6 +67,8 @@ struct ScrollHintView: View {
             .animation(.easeInOut(duration: 0.4), value: hint)
         }
         .shadow(color: .black.opacity(0.6), radius: 8)
-        .frame(width: Self.size.width, height: Self.size.height, alignment: .top)
+        // Larger Text: the words grow as far as the box around them does (`GameTextScale`).
+        .frame(width: Self.size.width * textScale.panel, height: Self.size.height * textScale.panel, alignment: .top)
+        .gameTextSizeLimit()
     }
 }

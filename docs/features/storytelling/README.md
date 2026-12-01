@@ -283,6 +283,7 @@ Sources/Macrowavers/
 ├── Model/GameSettings.swift             The player's settings, kept between launches (UserDefaults)
 ├── Model/GameLanguage.swift             The languages the game is told in; `Locale.words` looks a sentence up
 ├── Views/GameLanguageEnvironment.swift  `.gameLanguage(_:)`: a view's words in the player's language
+├── Views/GameTextScale.swift            Larger Text: how much the panels and their words grow
 ├── Resources/Localizable.xcstrings      The string catalog: every sentence the player reads
 ├── Resources/InfoPlist.xcstrings        The hand-tracking request, translated
 ├── Views/AppIconMenu.swift              The app icon picker, a row of the Settings window
@@ -463,6 +464,10 @@ story's pages, answers, subtitles and icon names can all be looked up.
 has its Persian, Italian and German words with the same numbers in them (Persian digits in Persian); the
 hand-tracking request is asked in each language.
 
+`GameTextScaleTests.swift`: the usual text size leaves the panels as they are, larger text makes them larger up to
+the cap (and smaller down to the floor), the system's text stops at the last size within the cap, and past the cap
+the subtitles' words keep growing.
+
 `TextFitTests.swift`: every language's words fit where they are shown, measured by SwiftUI in the panels' own fonts
 and widths: a page's lines on one line at full size, its title and hint on one line, the subtitles in two.
 
@@ -506,6 +511,26 @@ visionOS itself is not in Persian: a player reaches it through the game's own Se
   marks one the code no longer says as stale. Commit the catalog with the code.
 - **Never translated**: the game's name on the launch window (`Text(verbatim:)`) and each language's own name in the
   Language menu.
+
+## Larger Text
+
+The game follows the headset's text size (Larger Text in the visionOS accessibility settings) through
+`GameTextScale`: how much the body text grows at the player's size, `text`, and the factor the game's panels grow
+by, `panel`, the same held between 0.8 and 1.6.
+
+- **The story's cards** (`StoryPageCard`: the narrator's and the dragon's pages, chapter titles, the tree's hint,
+  the fruit's panel) grow as a whole: size, frame, corners, padding and every font by `panel`. Nothing inside
+  rewraps and the design team's frame never distorts, so what fits at the usual size fits at every size
+  (`TextFitTests` measures there). The card sets its footer's font and hover shape itself.
+- **The subtitles** grow the same way up to the cap; past it the box stops growing and the words keep growing
+  (`text`) on as many lines as they need.
+- **The scroll's hint, the orbit's label, the launch window and the ride's hints** keep the system's own text, which
+  grows up to `GameTextScale.largestSize`, the last size within the cap (`gameTextSizeLimit()`), and their boxes grow
+  by `panel`.
+- The Settings window is a system form and grows with the text by itself.
+
+To try it in the simulator: `xcrun simctl ui <udid> content_size accessibility-extra-extra-extra-large`
+(`large` puts it back).
 
 ## Settings
 

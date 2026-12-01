@@ -76,14 +76,17 @@ struct DragonRideView: View {
             }
             Attachment(id: Self.messagesID) {
                 FeastMessagesView()
+                    .gameTextSizeLimit()
                     .gameLanguage(settings.textLanguage)
             }
             Attachment(id: Self.hintID) {
                 HornsHintView(status: status)
+                    .gameTextSizeLimit()
                     .gameLanguage(settings.textLanguage)
             }
             Attachment(id: Self.loadingID) {
                 RideLoadingView(isLoaded: isLoaded)
+                    .gameTextSizeLimit()
                     .gameLanguage(settings.textLanguage)
             }
             Attachment(id: Self.titleID) {
@@ -203,12 +206,10 @@ private struct RideTitleView: View {
                 } label: {
                     StoryPageCard(page: StoryStep.rideTitle, in: locale, isChapter: true) {
                         Label("Tap to continue", systemImage: "hand.tap")
-                            .font(.callout.weight(.medium))
                             .foregroundStyle(.secondary)
                     }
                 }
                 .buttonStyle(.plain)
-                .contentShape(.hoverEffect, .rect(cornerRadius: StoryPageCardStyle.cornerRadius))
                 .hoverEffect(.highlight)
                 .accessibilityHint("Begins chapter II")
                 .transition(.opacity)
@@ -288,6 +289,7 @@ private struct FeastMessagesView: View {
     @State private var hint: LocalizedStringResource?
 
     private var feast: FeastProgress { story.feast }
+    @Environment(\.gameTextScale) private var textScale
 
     var body: some View {
         ZStack {
@@ -296,7 +298,7 @@ private struct FeastMessagesView: View {
                     .font(.title3.bold())
                     .foregroundStyle(.primary)
                     .multilineTextAlignment(.center)
-                    .frame(maxWidth: 560)
+                    .frame(maxWidth: 560 * textScale.panel)
                     .shadow(color: .black.opacity(0.6), radius: 6)
                     .transition(.scale.combined(with: .opacity))
                     .id(message.key)
