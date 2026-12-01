@@ -6,6 +6,11 @@ import SwiftUI
 /// by disabling its entity (see DragonImmersiveView).
 struct StorySubtitleView: View {
     static let attachmentID = "StorySubtitle"
+    /// The words' font, and the most lines they take (`TextFitTests` checks every language).
+    static let font = Font.title3.weight(.medium)
+    static let maxLines = 2
+    static let width: CGFloat = 720
+    static let horizontalPadding: CGFloat = 22
 
     let scroll: StoryScroll
 
@@ -13,15 +18,15 @@ struct StorySubtitleView: View {
         ZStack {
             if let subtitle = scroll.subtitle {
                 Text(subtitle)
-                    .font(.title3.weight(.medium))
+                    .font(Self.font)
                     // Solid white, not `.secondary`: that style is see-through, made for glass, and the scroll's
                     // paper showed through the words while the player read along on it.
                     .foregroundStyle(.white)
                     .multilineTextAlignment(.center)
-                    .lineLimit(2)
+                    .lineLimit(Self.maxLines)
                     // Its full height: wrapped on two lines, the background covers both.
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 22)
+                    .padding(.horizontal, Self.horizontalPadding)
                     .padding(.vertical, 10)
                     // Dark enough to read over the scroll's light paper and its painting.
                     .background(.black.opacity(0.85), in: .rect(cornerRadius: 18))
@@ -30,7 +35,7 @@ struct StorySubtitleView: View {
                     .accessibilityLabel(Text("Narrator: \(Text(subtitle))"))
             }
         }
-        .frame(width: 720)
+        .frame(width: Self.width)
         .animation(.easeInOut(duration: 0.3), value: scroll.subtitle)
     }
 }
