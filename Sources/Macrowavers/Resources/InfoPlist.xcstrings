@@ -1,0 +1,30 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSHandsTrackingUsageDescription" : {
+      "comment" : "Privacy - Hands Tracking Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Hände drehen die Früchte, zerteilen die Ananas und schnippen mit den Fingern, um das Elixier zu brauen. Auf dem Ritt lenken sie den Drachen, und ein Schnipsen lässt ihn Feuer speien."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your hands turn the fruit, chop the pineapple and snap their fingers to brew the elixir. On the ride, they steer the dragon, and a snap breathes its fire."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le tue mani girano i frutti, tagliano l'ananas e schioccano le dita per preparare l'elisir. In volo guidano il drago, e uno schiocco gli fa sputare fuoco."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

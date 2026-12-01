@@ -49,7 +49,7 @@ struct TreeHintView: View {
         }
     }
 
-    private static let words = StoryStep.Page(title: nil, lines: ["Every fruit hides a gem.",
+    static let words = StoryStep.Page(title: nil, lines: ["Every fruit hides a gem.",
                                                                  "Find three to create the elixir for the dragon."],
                                               anchor: .viewer, advance: .tap)
 }

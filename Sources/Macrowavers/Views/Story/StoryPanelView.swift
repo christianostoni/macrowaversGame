@@ -48,7 +48,7 @@ private struct StoryPageView: View {
                 } icon: {
                     Image(systemName: "hand.tap")
                 }
-                    .font(.callout.weight(.medium))
+                    .font(StoryPageCardStyle.footerFont)
                     .foregroundStyle(.secondary)
             }
         }
@@ -86,7 +86,7 @@ struct StoryPageCard<Footer: View>: View {
                 .padding(.top, 2)
         }
         .multilineTextAlignment(.center)
-        .padding(.horizontal, 48)
+        .padding(.horizontal, StoryPageCardStyle.horizontalPadding)
         .frame(width: StoryPageCardStyle.size.width, height: StoryPageCardStyle.size.height)
         .contentShape(.rect(cornerRadius: StoryPageCardStyle.cornerRadius))
         .glassBackgroundEffect(in: .rect(cornerRadius: StoryPageCardStyle.cornerRadius))
@@ -111,7 +111,7 @@ struct StoryPageCard<Footer: View>: View {
                         .foregroundStyle(StoryPageCardStyle.gold)
                 } else {
                     Text(title)
-                        .font(.system(size: 30, weight: .bold, design: .serif))
+                        .font(StoryPageCardStyle.titleFont)
                         .foregroundStyle(.primary)
                 }
             }
@@ -119,7 +119,7 @@ struct StoryPageCard<Footer: View>: View {
                 ForEach(lines, id: \.self) { line in
                     Text(line)
                         // One size on every page and panel, one line or two.
-                        .font(.system(size: StoryPageCardStyle.lineSize, weight: .medium, design: .serif).italic())
+                        .font(StoryPageCardStyle.lineFont)
                         .foregroundStyle(.primary)
                         .minimumScaleFactor(0.7)
                         .lineLimit(1)
@@ -146,6 +146,16 @@ enum StoryPageCardStyle {
     static let cornerRadius: CGFloat = 60
     /// The words' size (points), the same everywhere so no window reads bigger than another.
     static let lineSize: CGFloat = 26
+    /// The lines' font: one line each, shrunk to 70% at most before it is cut (`TextFitTests` checks every language).
+    static let lineFont = Font.system(size: lineSize, weight: .medium, design: .serif).italic()
+    /// A page's title, when it is not a chapter's name.
+    static let titleFont = Font.system(size: 30, weight: .bold, design: .serif)
+    /// The hint under the words ("Tap to continue", a question's answer).
+    static let footerFont = Font.callout.weight(.medium)
+    /// Room on either side of the words.
+    static let horizontalPadding: CGFloat = 48
+    /// How wide a line can be.
+    static var lineWidth: CGFloat { size.width - 2 * horizontalPadding }
     /// The kit's gold for the chapter's name over clear glass (#f2cf86).
     static let gold = Color(red: 0.95, green: 0.81, blue: 0.53)
 }
