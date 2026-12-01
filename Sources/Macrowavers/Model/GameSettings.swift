@@ -56,6 +56,9 @@ final class GameSettings {
         isMusicOn = defaults.object(forKey: Key.music) as? Bool ?? true
         isNarratorVoiceOn = defaults.object(forKey: Key.narratorVoice) as? Bool ?? true
         playsWithTaps = defaults.bool(forKey: Key.playsWithTaps)
-        textLanguage = defaults.string(forKey: Key.textLanguage).flatMap(GameLanguage.init)
+        // Into its storage, not through `textLanguage`: an optional is already set (to nil) at this point, so
+        // `@Observable` routes the assignment through the full setter and `didSet` saved the value just read. A
+        // value given for one launch only (a launch argument) was then kept as the player's choice.
+        _textLanguage = defaults.string(forKey: Key.textLanguage).flatMap(GameLanguage.init)
     }
 }

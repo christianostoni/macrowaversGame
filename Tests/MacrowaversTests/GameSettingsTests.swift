@@ -13,6 +13,20 @@ struct GameSettingsTests {
         defaults.removePersistentDomain(forName: suiteName)
     }
 
+    /// Reading the settings at launch saves nothing: a value given for one launch only (a launch argument such as
+    /// `-textLanguage it`, while testing) stays for that launch, it is not kept as the player's choice.
+    @Test func readingTheSettingsSavesNothing() {
+        let defaults = WriteRecordingDefaults(suiteName: suiteName)!
+        defaults.set("it", forKey: "textLanguage")
+        defaults.set(false, forKey: "isMusicOn")
+        defaults.writes.removeAll()
+
+        let settings = GameSettings(defaults: defaults)
+        #expect(settings.textLanguage == .italian && !settings.isMusicOn)
+        #expect(defaults.writes.isEmpty, "Saved while reading: \(defaults.writes)")
+        defaults.removePersistentDomain(forName: suiteName)
+    }
+
     @Test func aFirstLaunchHasMusicAndVoiceAndHandGestures() {
         withDefaults { defaults in
             let settings = GameSettings(defaults: defaults)
@@ -68,5 +82,20 @@ struct GameSettingsTests {
             settings.isMusicOn = true
             #expect(GameSettings(defaults: defaults).isMusicOn)
         }
+    }
+}
+
+/// Defaults that remember which keys were saved.
+private final class WriteRecordingDefaults: UserDefaults {
+    var writes: [String] = []
+
+    override func set(_ value: Any?, forKey defaultName: String) {
+        writes.append(defaultName)
+        super.set(value, forKey: defaultName)
+    }
+
+    override func set(_ value: Bool, forKey defaultName: String) {
+        writes.append(defaultName)
+        super.set(value, forKey: defaultName)
     }
 }
