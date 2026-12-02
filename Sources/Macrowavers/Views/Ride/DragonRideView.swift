@@ -71,6 +71,9 @@ struct DragonRideView: View {
                 RideLoadingView(isLoaded: isLoaded)
             }
         }
+        // By the lake: pinching the water sends out ripples; the leaves on it are pinched and dragged about.
+        .gesture(lakeTapGesture)
+        .simultaneousGesture(lakeDragGesture)
         // The music fades in out of the dark, follows the story and fades out as the space closes.
         .onChange(of: MusicTrack.riding(story: story.step), initial: true) { _, track in
             music.play(track)
@@ -96,6 +99,30 @@ struct DragonRideView: View {
             untangle.immersiveSpaceState = .closed
             openWindow(id: ContentView.windowID)
         }
+    }
+
+    private var lakeTapGesture: some Gesture {
+        SpatialTapGesture()
+            .targetedToEntity(where: .has(LakeTouchComponent.self))
+            .onEnded { value in
+                guard let touch = value.entity.components[LakeTouchComponent.self] else { return }
+                touch.play.tap(at: value.convert(value.location3D, from: .local, to: .scene), floater: touch.floater)
+            }
+    }
+
+    private var lakeDragGesture: some Gesture {
+        DragGesture()
+            .targetedToEntity(where: .has(LakeTouchComponent.self))
+            .onChanged { value in
+                guard let touch = value.entity.components[LakeTouchComponent.self] else { return }
+                touch.play.drag(floater: touch.floater,
+                                from: value.convert(value.startLocation3D, from: .local, to: .scene),
+                                to: value.convert(value.location3D, from: .local, to: .scene))
+            }
+            .onEnded { value in
+                guard let touch = value.entity.components[LakeTouchComponent.self] else { return }
+                touch.play.release(floater: touch.floater)
+            }
     }
 }
 

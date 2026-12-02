@@ -99,6 +99,10 @@ struct DragonRide {
     /// Where the dragon flies on its own (a direction, sky space), whatever the hands do: the finale.
     var destination: SIMD3<Float>?
 
+    /// The dragon flies a path set from outside (the landing on the lake island, `follow(to:deltaTime:)`): the hands
+    /// no longer steer.
+    var isOnPath = false
+
     /// The player holds the horns (both hands pinching, after the arrival).
     var isHolding: Bool { rest != nil }
 
@@ -123,6 +127,7 @@ struct DragonRide {
     /// it sway.
     mutating func update(deltaTime: Float, left: SIMD3<Float>?, right: SIMD3<Float>?, isHandTrackingAvailable: Bool,
                          weakness: Float = 0) {
+        guard !isOnPath else { return }
         time += deltaTime
         let steering = steering(left: left, right: right, isHandTrackingAvailable: isHandTrackingAvailable)
         let amount = 1 - exp(-deltaTime * Settings.responsiveness)
@@ -145,6 +150,33 @@ struct DragonRide {
         guard isHandTrackingAvailable else { return .autopilot(time: time) }
         guard let left, let right, let rest else { return .level }
         return Steering(left: left, right: right, rest: rest)
+    }
+
+    /// Moves the player to `point` (sky space) along a path set from outside (`isOnPath`): the heading and the climb
+    /// follow the path (the climb kept gentle, level when still), the dragon leans into its turns. `keepsHeading`
+    /// leaves the heading as it is (stepping off sideways).
+    mutating func follow(to point: SIMD3<Float>, deltaTime: Float, keepsHeading: Bool = false) {
+        guard deltaTime > 0 else { return }
+        time += deltaTime
+        let amount = 1 - exp(-deltaTime * Settings.responsiveness * 2)
+        let step = point - position
+        let distance = simd_length(step)
+        speed += (distance / deltaTime - speed) * amount
+        var targetPitch: Float = 0
+        var newTurnRate: Float = 0
+        if distance > 0.0005, !keepsHeading {
+            let direction = step / distance
+            let heading = atan2(-direction.x, -direction.z)
+            let turn = remainder(heading - yaw, 2 * .pi)
+            yaw += turn
+            newTurnRate = turn / deltaTime
+            targetPitch = min(max(asin(min(max(direction.y, -1), 1)), -0.35), 0.35)
+        }
+        turnRate += (newTurnRate - turnRate) * amount
+        pitch += (targetPitch - pitch) * amount
+        let lean = min(max(-turnRate / Settings.maxTurnRate, -1), 1) * Settings.maxBank
+        bank += (lean - bank) * amount
+        position = point
     }
 
     /// Turns towards `direction` (sky space) and climbs or dives to it, at full speed.

@@ -28,8 +28,9 @@ final class StoryViewModel {
         case .gratitude: .safety
         case .safety: .ride
         case .secondChapter: .feast
-        case .epilogue: .ended
-        case .start, .adventure, .ride, .feast, .finale, .ended: nil
+        case .epilogue: .landing
+        case .landed: .lakeIsland
+        case .start, .adventure, .ride, .feast, .finale, .landing, .lakeIsland, .ended: nil
         }
         if let next { step = next }
     }
@@ -87,6 +88,18 @@ final class StoryViewModel {
         step = .epilogue
     }
 
+    /// There is no lake island to land on (its asset is missing): the story ends.
+    func endWithoutLanding() {
+        guard step == .landing else { return }
+        step = .ended
+    }
+
+    /// The dragon has landed on the lake island: the player is asked to step off.
+    func dragonLanded() {
+        guard step == .landing else { return }
+        step = .landed
+    }
+
     #if DEBUG
     /// Debug builds launched with `-StoryStartsAtRide` (Xcode: scheme > Run > Arguments) open straight on the ride,
     /// to try it without playing the whole story.
@@ -94,8 +107,15 @@ final class StoryViewModel {
     /// With `-StorySkipsChapterTitle` too, the fruit appear without waiting for a tap on chapter II's title.
     static var skipsChapterTitle: Bool { ProcessInfo.processInfo.arguments.contains("-StorySkipsChapterTitle") }
 
+    /// With `-StoryStartsAtLanding` too, the ride goes straight from its arrival to the landing on the lake island.
+    static var startsAtLanding: Bool { ProcessInfo.processInfo.arguments.contains("-StoryStartsAtLanding") }
+
     func skipToRide() {
         step = .ride
+    }
+
+    func skipToLanding() {
+        step = .landing
     }
     #endif
 

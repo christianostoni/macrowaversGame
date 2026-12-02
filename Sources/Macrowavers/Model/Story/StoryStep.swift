@@ -30,6 +30,12 @@ enum StoryStep: Equatable, CaseIterable {
     case finale
     /// In the light at the medallion's heart: the story's last page.
     case epilogue
+    /// Out of the light, the lake island below: the dragon glides down and lands on it (`LakeLanding`).
+    case landing
+    /// The dragon has landed on the lake island: the player is asked to step off its back.
+    case landed
+    /// The player stands on the lake island, beside the dragon (the Digital Crown ends the story).
+    case lakeIsland
     /// The player closed the story: the ride's space closes and the launch window comes back.
     case ended
 
@@ -60,7 +66,7 @@ enum StoryStep: Equatable, CaseIterable {
     /// The text of the screens shown inside the immersive space (`start` is the launch window's button).
     var page: Page? {
         switch self {
-        case .start, .scroll, .adventure, .ride, .feast, .finale, .ended:
+        case .start, .scroll, .adventure, .ride, .feast, .finale, .landing, .lakeIsland, .ended:
             nil
         case .chapter:
             Page(title: "Chapter I", lines: ["Patience is bitter, but its fruit is sweet."],
@@ -77,7 +83,10 @@ enum StoryStep: Equatable, CaseIterable {
         case .epilogue:
             Page(title: "Home at last", lines: ["The dragon is full, and the curse is gone.",
                                                 "Thank you for flying with it."],
-                 anchor: .viewer, advance: .answer("The End"))
+                 anchor: .viewer, advance: .answer("Land"))
+        case .landed:
+            Page(title: "The Lake Island", lines: ["The dragon has brought you to a new island."],
+                 anchor: .viewer, advance: .answer("Step off"))
         }
     }
 
@@ -93,7 +102,8 @@ enum StoryStep: Equatable, CaseIterable {
     var revealsWorld: Bool {
         switch self {
         case .start, .scroll, .chapter: false
-        case .adventure, .gratitude, .safety, .ride, .secondChapter, .feast, .finale, .epilogue, .ended: true
+        case .adventure, .gratitude, .safety, .ride, .secondChapter, .feast, .finale, .epilogue, .landing, .landed,
+             .lakeIsland, .ended: true
         }
     }
 
@@ -103,7 +113,7 @@ enum StoryStep: Equatable, CaseIterable {
     /// The room is gone: the player is in the sky (full immersion), on the dragon's back.
     var isFullyImmersed: Bool {
         switch self {
-        case .ride, .secondChapter, .feast, .finale, .epilogue, .ended: true
+        case .ride, .secondChapter, .feast, .finale, .epilogue, .landing, .landed, .lakeIsland, .ended: true
         case .start, .scroll, .chapter, .adventure, .gratitude, .safety: false
         }
     }

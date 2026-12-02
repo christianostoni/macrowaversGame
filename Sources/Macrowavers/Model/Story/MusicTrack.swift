@@ -19,7 +19,7 @@ enum MusicTrack: String, CaseIterable {
         switch (story, dragon) {
         case (.start, _): nil
         case (.gratitude, _), (.safety, _), (.ride, _), (.secondChapter, _), (.feast, _), (.finale, _),
-             (.epilogue, _), (.ended, _), (_, .free):
+             (.epilogue, _), (.landing, _), (.landed, _), (.lakeIsland, _), (.ended, _), (_, .free):
             .farewell
         case (_, .approaching), (_, .landing), (_, .untangling): .puzzle
         default: .intro
@@ -32,10 +32,12 @@ enum MusicTrack: String, CaseIterable {
         switch story {
         case .ride, .secondChapter, .feast, .finale: .ride
         case .epilogue: .farewell
+        // The calm setar again, on the new island.
+        case .landing, .landed, .lakeIsland: .intro
         default: nil
         }
     }
 
     /// The tracks the ride's space plays.
-    static let ridingTracks: [MusicTrack] = [.ride, .farewell]
+    static let ridingTracks: [MusicTrack] = [.ride, .farewell, .intro]
 }

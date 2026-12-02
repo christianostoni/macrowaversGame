@@ -82,6 +82,11 @@ struct DragonRideComponent: Component {
     let sounds: [DragonRideSystem.Sound: AudioFileResource]
     let wind: AudioFileResource?
     var windController: AudioPlaybackController?
+    /// After the story's last page, the landing on the lake island (`LakeLanding.swift`); nil without its asset.
+    var lakeLanding: LakeLanding?
+    /// How high the player's eyes were above the floor when the ride began (m): standing on the lake island, its
+    /// grass is the real floor.
+    var eyeHeight: Float = 1.5
     /// The ride space has been set at the player's eyes.
     var isStarted = false
     /// Seconds waited for the head tracking before starting anyway (simulator, no tracking).
@@ -190,6 +195,7 @@ struct DragonRideSystem: System {
             Self.feed(&state, mouth: mouth, deltaTime: deltaTime)
             Self.drawFire(state, root: root)
             Self.flyIntoShamseh(&state, deltaTime: deltaTime)
+            Self.landOnLakeIsland(&state, root: root, deltaTime: deltaTime)
             state.shamsehSky.draw(state.shamseh, ride: state.ride, isFeasting: Self.showsShamseh(state.story.step),
                                   deltaTime: deltaTime)
             if let controller = state.windController {
@@ -207,6 +213,7 @@ struct DragonRideSystem: System {
         let (eyes, forward) = state.viewer.viewerPose()
         let yaw = atan2(-forward.x, -forward.z)
         root.transform = Transform(rotation: simd_quatf(angle: yaw, axis: SIMD3(0, 1, 0)), translation: eyes)
+        state.eyeHeight = max(eyes.y, 0.8)
         if let wind = state.wind {
             let controller = root.prepareAudio(wind)
             controller.gain = -80
@@ -265,7 +272,8 @@ struct DragonRideSystem: System {
                              seat: seat, seatHeight: seatHeight)
         // Right wing down in a right turn, about the axis through the player.
         let bank = simd_quatf(angle: -ride.bank, axis: SIMD3(0, 0, 1))
-        state.dragon.orientation = bank
+        // Once the player has stepped off on the lake island, the dragon lies where it landed.
+        if state.dragon.parent !== state.sky { state.dragon.orientation = bank }
         let feast = state.feast
         let frame = DragonFrame(positions: body.map { $0 / scale }, mood: .calm, action: nil, actionProgress: 0,
                                 restlessness: 0, strain: 0, time: ride.time, lookTarget: nil, viewer: .zero,
@@ -309,6 +317,9 @@ struct DragonRideSystem: System {
         if state.story.step == .feast, state.feast == nil {
             state.feast = DragonFeast(ride: state.ride, using: &state.random)
         }
+        #if DEBUG
+        if StoryViewModel.startsAtLanding, state.story.step == .secondChapter { state.story.skipToLanding() }
+        #endif
     }
 
     /// The rush of air (dB): grows from silence during the arrival, louder the faster the dragon flies.
@@ -414,7 +425,8 @@ enum DragonRideSceneBuilder {
         let fruitModels = await makeFruitModels()
         let poisonedModels = poisoned(fruitModels)
         let spareFruit = makeSpareFruit(models: fruitModels, poisoned: poisonedModels, sky: sky)
-        root.components.set(DragonRideComponent(status: status, shamseh: shamseh, shamsehSky: shamsehSky,
+        let lakeLanding = await makeLakeLanding(sky: sky, airbrush: airbrush)
+        var component = DragonRideComponent(status: status, shamseh: shamseh, shamsehSky: shamsehSky,
                                                 scenery: scenery, rush: rush, flash: flash, story: story,
                                                 viewer: viewer, hands: hands, rig: rig, config: config,
                                                 dragon: dragon, sky: sky, specks: specks, clouds: clouds, dome: dome,
@@ -423,7 +435,9 @@ enum DragonRideSceneBuilder {
                                                 poisonedModels: poisonedModels, spareFruit: spareFruit,
                                                 fireBreath: fireBreath,
                                                 embers: embers, sounds: sounds,
-                                                wind: await GameAudio.load("RideWind", loops: true)))
+                                                wind: await GameAudio.load("RideWind", loops: true))
+        component.lakeLanding = lakeLanding
+        root.components.set(component)
         return root
     }
 
