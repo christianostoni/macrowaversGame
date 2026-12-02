@@ -48,7 +48,6 @@ private struct StoryPageView: View {
                 } icon: {
                     Image(systemName: "hand.tap")
                 }
-                    .foregroundStyle(.secondary)
             }
         }
         .buttonStyle(.plain)
@@ -79,6 +78,7 @@ struct StoryPageCard<Footer: View>: View {
     @ViewBuilder let footer: Footer
     @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.gameTextScale) private var textScale
+    @Environment(\.gameContrast) private var contrast
 
     /// How much larger than at the usual text size.
     private var scale: CGFloat { textScale.panel }
@@ -89,6 +89,8 @@ struct StoryPageCard<Footer: View>: View {
             words
             footer
                 .font(StoryPageCardStyle.footerFont(scale))
+                // See-through secondary, or solid white with Increase Contrast or Reduce Transparency.
+                .foregroundStyle(contrast.hintStyle)
                 .padding(.top, 2 * scale)
         }
         .multilineTextAlignment(.center)
@@ -99,6 +101,8 @@ struct StoryPageCard<Footer: View>: View {
         .contentShape(shape)
         .contentShape(.hoverEffect, shape)
         .glassBackgroundEffect(in: shape)
+        // Increase Contrast or Reduce Transparency: a dark layer behind the clear glass (`GameContrast`).
+        .gameBacking(in: shape, contrast: contrast)
         .overlay {
             Image("ChapterPanelFrame")
                 .resizable()

@@ -40,6 +40,7 @@ struct OrchardInteractions: ViewModifier {
             .simultaneousGesture(peelBananaGesture)
             .simultaneousGesture(openOrangeGesture)
             .simultaneousGesture(chopPineappleGesture)
+            .simultaneousGesture(tapFruitGesture)
             .simultaneousGesture(tapOrbGesture)
             .simultaneousGesture(dragOrbGesture)
             .simultaneousGesture(scaleOrbGesture)
@@ -164,6 +165,24 @@ struct OrchardInteractions: ViewModifier {
             }
             .onEnded { _ in
                 pinchStart = nil
+            }
+    }
+
+    /// Play with Taps (or no hand tracking): a tap anywhere on the fruit in front of the player opens it, a strip at a
+    /// time for the banana (`OrchardViewModel.tapFocusedFruit`; it does nothing with tracked hands).
+    private var tapFruitGesture: some Gesture {
+        SpatialTapGesture()
+            .targetedToAnyEntity()
+            .onEnded { value in
+                guard !orchard.isHandTrackingAvailable, let focused = orchard.focusedFruitID else { return }
+                var entity: Entity? = value.entity
+                while let current = entity {
+                    if current.components[FruitComponent.self]?.id == focused {
+                        orchard.tapFocusedFruit()
+                        return
+                    }
+                    entity = current.parent
+                }
             }
     }
 

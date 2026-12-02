@@ -38,6 +38,8 @@ final class StoryScroll {
     private(set) var isNarrating = false
     /// What the narrator is saying (nil: nothing).
     private(set) var subtitle: LocalizedStringResource?
+    /// The narrator's recording the subtitles and the paper follow (the voice heard: `GameSettings.voiceLanguage`).
+    var recording = StoryNarration.english
     /// When the narration started, on `now` (nil: not started).
     @ObservationIgnored private var narrationStart: TimeInterval?
     /// The paper moves with the voice until the player drags it.
@@ -184,11 +186,11 @@ final class StoryScroll {
             isNarrating = true
         }
         let time = now() - start
-        let said = StoryNarration.subtitle(at: time)
+        let said = recording.subtitle(at: time)
         if said != subtitle { subtitle = said }
-        if isNarrating && time >= StoryNarration.duration { isNarrating = false }
+        if isNarrating && time >= recording.duration { isNarrating = false }
         guard followsNarration, open == 1, dragStart == nil else { return }
-        let progress = StoryNarration.pageProgress(at: time)
+        let progress = recording.pageProgress(at: time)
         if progress > scroll { scrollPaper(to: progress) }
     }
 }

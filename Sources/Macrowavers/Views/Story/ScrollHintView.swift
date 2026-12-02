@@ -11,6 +11,7 @@ struct ScrollHintView: View {
 
     let scroll: StoryScroll
     @Environment(\.gameTextScale) private var textScale
+    @Environment(\.gameContrast) private var contrast
 
     private enum Hint: Equatable {
         case open, read, carryOn
@@ -32,10 +33,10 @@ struct ScrollHintView: View {
                         switch hint {
                         case .open:
                             Label("Pull the scroll down to open it", systemImage: "hand.draw")
-                                .foregroundStyle(.secondary)
+                                .modifier(ScrollHintBacking(contrast: contrast, scale: textScale.panel))
                         case .read:
                             Label("Drag the paper to read at your own pace", systemImage: "hand.point.up.left")
-                                .foregroundStyle(.secondary)
+                                .modifier(ScrollHintBacking(contrast: contrast, scale: textScale.panel))
                         case .carryOn:
                             // Like Start: a glass capsule as wide, with the name's ring light.
                             Button {
@@ -70,5 +71,20 @@ struct ScrollHintView: View {
         // Larger Text: the words grow as far as the box around them does (`GameTextScale`).
         .frame(width: Self.size.width * textScale.panel, height: Self.size.height * textScale.panel, alignment: .top)
         .gameTextSizeLimit()
+    }
+}
+
+/// A scroll hint's look: see-through secondary over the scroll, or solid white on a dark capsule with Increase
+/// Contrast or Reduce Transparency (`GameContrast`).
+private struct ScrollHintBacking: ViewModifier {
+    let contrast: GameContrast
+    let scale: CGFloat
+
+    func body(content: Content) -> some View {
+        content
+            .foregroundStyle(contrast.hintStyle)
+            .padding(.horizontal, contrast.needsSolidBacking ? 22 * scale : 0)
+            .padding(.vertical, contrast.needsSolidBacking ? 10 * scale : 0)
+            .gameBacking(in: .capsule, contrast: contrast)
     }
 }
