@@ -675,6 +675,7 @@ layers in the middle, and the document's fill behind (`automatic` light, `system
 - The darkened room is the system's effect: how dark it looks depends on the real room's lighting.
 - The narration, the subtitles and every other word are in English, Persian, Italian and German.
 - The English story and its narration were rewritten (a king for the Shah and a demon for the Black Div, words not
-  every player knows; no worms; the curse holds the dragon to the tree), but the Persian story on the scroll
-  (`Assets/Scroll/make_scroll_page.swift`) is still the old one.
+  every player knows; no worms; the curse holds the dragon to the tree). The Persian story on the scroll
+  (`Assets/Scroll/make_scroll_page.swift`) follows it, in the same words as the Persian subtitles and the narration's
+  Persian script: a change to one goes in all three.
 - In the simulator the scroll opens with a click (no hand to pull it) and the paper is dragged with the pointer.
