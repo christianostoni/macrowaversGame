@@ -53,6 +53,12 @@ struct DragonImmersiveView: View {
                 subtitles.components.set(BillboardComponent())
                 content.add(subtitles)
             }
+            // The dragon's sounds, captioned, under the subtitles' place.
+            if let captions = attachments.entity(for: SoundCaptionView.attachmentID) {
+                captions.components.set(StorySubtitleComponent(viewer: viewer, lift: -0.1))
+                captions.components.set(BillboardComponent())
+                content.add(captions)
+            }
             // Once the island is there, how to pick its fruit: a little below the gaze too.
             if let treeHint = attachments.entity(for: TreeHintView.attachmentID) {
                 treeHint.components.set(StorySubtitleComponent(viewer: viewer))
@@ -108,6 +114,10 @@ struct DragonImmersiveView: View {
                 anchor.addChild(panel)
             }
             subscriptions = subscribeToDragonGrabs(content)
+            // VoiceOver's activate does what a tap does (`VoiceOverScene`).
+            subscriptions.append(content.subscribe(to: AccessibilityEvents.Activate.self) { event in
+                VoiceOverScene.activate(event.entity, orchard: orchard, untangle: viewModel, scroll: storyScroll)
+            })
             // Everything is built: the launch window's spinner steps aside, the narrator speaks.
             viewModel.isWorldLoaded = true
             #if DEBUG
@@ -135,6 +145,9 @@ struct DragonImmersiveView: View {
             if let occluder = content.entities.first(where: { $0.name == IslandSceneBuilder.floorOccluderName }) {
                 occluder.position = SIMD3(islandPlacement.position.x, occluder.position.y, islandPlacement.position.z)
             }
+            // What the fruit, the gems, the dragon and the scroll say to VoiceOver; reading their state here re-runs
+            // this block when it changes.
+            VoiceOverScene.describe(content.entities, orchard: orchard, untangle: viewModel)
             let placement = viewModel.placement
             guard let playArea = content.entities.first(where: { $0.name == DragonSceneBuilder.playAreaName }) else { return }
             playArea.position = placement.position
@@ -143,6 +156,7 @@ struct DragonImmersiveView: View {
         attachments: {
             panels
         }
+        .voiceOverProgress(orchard: orchard, untangle: viewModel, language: settings.textLanguage)
         .gesture(tapDragonGesture)
         .orchardInteractions()
         .simultaneousGesture(spinIslandGesture)
@@ -185,11 +199,17 @@ struct DragonImmersiveView: View {
         }
         .onChange(of: viewModel.action == .rearUp) { _, roars in music.duck(roars) }
         .task { await music.load() }
-        .task { await narrator.load() }
+        // The narrator the player chose (or the text's language): its recording, the subtitles and the paper with it.
+        .task(id: settings.voiceLanguage(appLanguage: .app)) {
+            storyScroll.recording = StoryNarration.recording(for: settings.voiceLanguage(appLanguage: .app))
+            await narrator.load(storyScroll.recording)
+        }
         .task { await viewer.start() }
         // Play with Taps: the hands are never tracked (no permission asked), the taps take over.
         .task {
             orchard.isHandTrackingAvailable = settings.playsWithTaps ? false : await hands.start()
+            // No hands: the knot is tapped loose (`UntangleViewModel.loosenKnot`).
+            viewModel.tapsOnly = !orchard.isHandTrackingAvailable
             await hands.track()
         }
         .onAppear { viewModel.immersiveSpaceState = .open }
@@ -398,6 +418,12 @@ private extension DragonImmersiveView {
         Attachment(id: ElixirPanelView.attachmentID) {
             ElixirPanelView()
                 .environment(orchard)
+                .gameLanguage(settings.textLanguage)
+        }
+        Attachment(id: SoundCaptionView.attachmentID) {
+            SoundCaptionView()
+                .environment(viewModel)
+                .environment(settings)
                 .gameLanguage(settings.textLanguage)
         }
         Attachment(id: TreeHintView.attachmentID) {

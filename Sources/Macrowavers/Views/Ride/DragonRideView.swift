@@ -23,6 +23,8 @@ struct DragonRideView: View {
     @Environment(GameSettings.self) private var settings
     @Environment(\.openWindow) private var openWindow
     @Environment(\.dismissImmersiveSpace) private var dismissImmersiveSpace
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityDimFlashingLights) private var dimFlashingLights
     /// Where the player's eyes are: the ride starts there.
     @State private var viewer = ViewerTracker()
     /// The hands on the dragon's horns.
@@ -76,14 +78,17 @@ struct DragonRideView: View {
             }
             Attachment(id: Self.messagesID) {
                 FeastMessagesView()
+                    .gameTextSizeLimit()
                     .gameLanguage(settings.textLanguage)
             }
             Attachment(id: Self.hintID) {
                 HornsHintView(status: status)
+                    .gameTextSizeLimit()
                     .gameLanguage(settings.textLanguage)
             }
             Attachment(id: Self.loadingID) {
                 RideLoadingView(isLoaded: isLoaded)
+                    .gameTextSizeLimit()
                     .gameLanguage(settings.textLanguage)
             }
             Attachment(id: Self.titleID) {
@@ -97,6 +102,14 @@ struct DragonRideView: View {
         })
         // The music fades in out of the dark, follows the story and fades out as the space closes (unless the player
         // turned it off).
+        // Reduce Motion: a gentler ride (`DragonRide.reducesMotion`), live as the setting changes.
+        .onChange(of: reduceMotion, initial: true) { _, reduceMotion in
+            status.reducesMotion = reduceMotion
+        }
+        // Dim Flashing Lights: a soft finale light (`FinaleLight`).
+        .onChange(of: dimFlashingLights, initial: true) { _, dimFlashingLights in
+            status.dimsFlashingLights = dimFlashingLights
+        }
         .onChange(of: MusicTrack.riding(story: story.step), initial: true) { _, track in
             music.play(settings.isMusicOn ? track : nil)
         }
@@ -203,12 +216,9 @@ private struct RideTitleView: View {
                 } label: {
                     StoryPageCard(page: StoryStep.rideTitle, in: locale, isChapter: true) {
                         Label("Tap to continue", systemImage: "hand.tap")
-                            .font(.callout.weight(.medium))
-                            .foregroundStyle(.secondary)
                     }
                 }
                 .buttonStyle(.plain)
-                .contentShape(.hoverEffect, .rect(cornerRadius: StoryPageCardStyle.cornerRadius))
                 .hoverEffect(.highlight)
                 .accessibilityHint("Begins chapter II")
                 .transition(.opacity)
@@ -282,12 +292,17 @@ private struct HornsHintView: View {
 /// entity is never disabled).
 private struct FeastMessagesView: View {
     @Environment(StoryViewModel.self) private var story
+    /// Reduce Motion: the words fade in, they do not pop.
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
     /// A word for a moment after something happens.
     @State private var flash: LocalizedStringResource?
     /// The current stage's hint, for its first seconds.
     @State private var hint: LocalizedStringResource?
 
     private var feast: FeastProgress { story.feast }
+    @Environment(\.gameTextScale) private var textScale
+    @Environment(\.gameContrast) private var contrast
 
     var body: some View {
         ZStack {
@@ -296,14 +311,20 @@ private struct FeastMessagesView: View {
                     .font(.title3.bold())
                     .foregroundStyle(.primary)
                     .multilineTextAlignment(.center)
-                    .frame(maxWidth: 560)
+                    .frame(maxWidth: 560 * textScale.panel)
                     .shadow(color: .black.opacity(0.6), radius: 6)
-                    .transition(.scale.combined(with: .opacity))
+                    // Increase Contrast or Reduce Transparency: on a dark backing, not over the bright sky alone.
+                    .padding(.horizontal, contrast.needsSolidBacking ? 22 * textScale.panel : 0)
+                    .padding(.vertical, contrast.needsSolidBacking ? 10 * textScale.panel : 0)
+                    .gameBacking(in: .capsule, contrast: contrast)
+                    .transition(reduceMotion ? .opacity : .scale.combined(with: .opacity))
                     .id(message.key)
+                    // VoiceOver hears each word as it appears.
+                    .onAppear { AccessibilityNotification.Announcement(locale.words(message)).post() }
             }
         }
         .animation(.easeInOut(duration: 0.4), value: story.step)
-        .animation(.spring(duration: 0.3), value: flash)
+        .animation(reduceMotion ? .easeInOut(duration: 0.3) : .spring(duration: 0.3), value: flash)
         .animation(.easeInOut(duration: 0.4), value: hint)
         .animation(.easeInOut(duration: 0.4), value: feast.phase)
         .task(id: feast.bananas) { await show(feast.bananas > 0 ? "Yuck! No bananas." : nil) }

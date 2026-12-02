@@ -20,6 +20,8 @@ struct DragonBodyComponent: Component {
     let markers: CrossingMarkers
     /// Where the player is: the dragon looks at them.
     let viewer: ViewerTracker
+    /// The dragon's sounds for their captions, by the speaker's own rule (`DragonEffects`).
+    var soundCue = DragonSoundCue()
 }
 
 struct DragonBodySystem: System {
@@ -31,6 +33,7 @@ struct DragonBodySystem: System {
     @MainActor
     static func registerAll() {
         DragonNodeComponent.registerComponent()
+        SpokenWordsComponent.registerComponent()
         DragonBodyComponent.registerComponent()
         OrbitComponent.registerComponent()
         DragonTapTargetComponent.registerComponent()
@@ -53,7 +56,7 @@ struct DragonBodySystem: System {
     func update(context: SceneUpdateContext) {
         let deltaTime = Float(context.deltaTime)
         for entity in context.entities(matching: Self.query, updatingSystemWhen: .rendering) {
-            guard let body = entity.components[DragonBodyComponent.self] else { continue }
+            guard var body = entity.components[DragonBodyComponent.self] else { continue }
             let viewModel = body.viewModel
             let viewerInScene = body.viewer.viewerPose().position
 
@@ -70,8 +73,8 @@ struct DragonBodySystem: System {
             // Story chapter: tap on the island, grab in the mini-game, nothing while flying; the dragon fades
             // in and out.
             if var state = entity.components[DetanglingStateComponent.self] {
-                state.apply(phase: viewModel.phase, colliders: body.colliders, config: viewModel.config,
-                            grabTargets: body.rig.grabTargets)
+                state.apply(phase: viewModel.phase, tapsOnly: viewModel.tapsOnly, colliders: body.colliders,
+                            config: viewModel.config, grabTargets: body.rig.grabTargets)
                 state.prepareGrab(phase: viewModel.phase, colliders: body.colliders, config: viewModel.config,
                                   grabTargets: body.rig.grabTargets)
                 if viewModel.phase == .approaching || viewModel.phase == .landing { body.markers.prepare() }
@@ -98,6 +101,7 @@ struct DragonBodySystem: System {
                                                         velocity: viewModel.flightVelocity)
                                         }),
                             deltaTime: deltaTime)
+            caption(body: &body, positions: positions, entity: entity)
             body.markers.update(points: viewModel.crossingPoints, time: viewModel.time)
         }
     }
@@ -233,5 +237,22 @@ final class CrossingMarkers {
         marker.scale = Self.hiddenScale
         entity.addChild(marker)
         pool.append(marker)
+    }
+}
+
+extension DragonBodySystem {
+    /// The dragon's sounds this frame, for their captions (`UntangleViewModel.soundCaption`): with where the dragon's
+    /// head was, seen from the player, when it is out of view.
+    @MainActor
+    private func caption(body: inout DragonBodyComponent, positions: [SIMD3<Float>], entity: Entity) {
+        let viewModel = body.viewModel
+        let sounds = body.soundCue.sounds(mood: viewModel.mood, action: viewModel.action,
+                                          maneuver: viewModel.flightManeuver)
+        entity.components.set(body)
+        guard let sound = sounds.last, let head = positions.first else { return }
+        let eyes = body.viewer.viewerPose()
+        let direction = CaptionDirection.of(source: entity.convert(position: head, to: nil), eyes: eyes.position,
+                                            forward: eyes.forward)
+        viewModel.heard(sound, from: direction)
     }
 }

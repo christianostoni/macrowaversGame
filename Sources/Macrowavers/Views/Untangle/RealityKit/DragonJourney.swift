@@ -32,6 +32,8 @@ struct DragonTapTargetComponent: Component {}
 struct DetanglingStateComponent: Component {
     /// `nil` = never applied (the first frame configures everything).
     var appliedPhase: DragonPhase?
+    /// What the colliders are set up for now (the phase's, or a tap with Play with Taps in the puzzle).
+    var appliedInteraction: DragonPhase.Interaction?
     var dragonOpacity: Float = 0
 
     /// Time for the dragon to appear.
@@ -44,12 +46,16 @@ struct DetanglingStateComponent: Component {
 
     /// `grabTargets`: the rig's grabbable nodes and their sphere's radius (nil: every node).
     @MainActor
-    mutating func apply(phase: DragonPhase, colliders: [Entity], config: TangleConfig, grabTargets: [Int: Float]?) {
-        guard phase != appliedPhase else { return }
-        if appliedPhase?.interaction != phase.interaction {
-            Self.configure(colliders, for: phase.interaction, config: config, grabTargets: grabTargets)
+    /// `tapsOnly`: Play with Taps (or no hand tracking): the knot is tapped, not grabbed.
+    mutating func apply(phase: DragonPhase, tapsOnly: Bool, colliders: [Entity], config: TangleConfig,
+                        grabTargets: [Int: Float]?) {
+        let interaction = phase.interaction(tapsOnly: tapsOnly)
+        guard phase != appliedPhase || interaction != appliedInteraction else { return }
+        if appliedInteraction != interaction {
+            Self.configure(colliders, for: interaction, config: config, grabTargets: grabTargets)
         }
         appliedPhase = phase
+        appliedInteraction = interaction
     }
 
     /// While the dragon flies to the player and settles into the knot, its grab colliders are set up one per frame,

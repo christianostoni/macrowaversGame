@@ -8,6 +8,7 @@ struct ElixirPanelView: View {
 
     @Environment(OrchardViewModel.self) private var orchard
     @Environment(\.locale) private var locale
+    @Environment(\.gameTextScale) private var textScale
 
     var body: some View {
         // Hidden in SwiftUI, not by disabling its entity (see DragonImmersiveView).
@@ -29,10 +30,11 @@ struct ElixirPanelView: View {
                 }
             }
             .multilineTextAlignment(.center)
-            .frame(width: 190)
+            // Larger Text: as wide as its words grow (`GameTextScale`).
+            .frame(width: 190 * textScale.panel)
             // Clear of the capsule's round ends.
-            .padding(.horizontal, 24)
-            .padding(.vertical, 12)
+            .padding(.horizontal, 24 * textScale.panel)
+            .padding(.vertical, 12 * textScale.panel)
             // A glass capsule with the name's ring light, like Start: the ring follows its edge exactly.
             .glassBackgroundEffect(in: .capsule)
             // Looked at, it lights up (the ring): the system's own highlight takes the capsule too, not the label's
@@ -43,6 +45,7 @@ struct ElixirPanelView: View {
             // Room round it for the ring's glow: an attachment cuts off what spills past its bounds, and the glow
             // was cut square there (a window has room round Start).
             .padding(16)
+            .gameTextSizeLimit()
             .animation(.default, value: orchard.orbitingCount)
         }
     }

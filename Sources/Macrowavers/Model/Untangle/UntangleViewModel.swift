@@ -36,6 +36,10 @@ final class UntangleViewModel {
     /// Which hand holds which node (from the manipulation events).
     private(set) var handGrabs = HandGrabs()
 
+    /// The caption of the dragon's last sound (`SoundCaptionView`), until it fades (`clearSoundCaption`).
+    private(set) var soundCaption: SoundCaption?
+    @ObservationIgnored private var soundCaptionCount = 0
+
     // MARK: - Model
 
     @ObservationIgnored private(set) var simulation: TangleSimulation
@@ -48,6 +52,18 @@ final class UntangleViewModel {
     @ObservationIgnored private var untangledTime: Float = 0
     /// The dragon must stay free for a moment, with its body released, before the win is declared.
     @ObservationIgnored private let solveDelay: Float = 0.6
+    /// Play with Taps (or no hand tracking): the knot is tapped loose instead of grabbed (`loosenKnot`).
+    @ObservationIgnored var tapsOnly = false
+    /// Play with Taps: how long a tap's loosening of the knot takes (s), and the glide in progress (`loosenKnot`).
+    static let loosenDuration: Float = 1.2
+    @ObservationIgnored private var loosening: Loosening?
+
+    /// A tap's glide of the body from its knot to a looser shape (`loosenKnot`).
+    private struct Loosening {
+        let from: [SIMD3<Float>]
+        let to: [SIMD3<Float>]
+        var time: Float = 0
+    }
     /// Crossing points, updated every frame (not observed: only RealityKit reads them).
     @ObservationIgnored private(set) var crossingPoints: [SIMD3<Float>] = []
     /// Progress (0...1) of `action`, updated every frame: only RealityKit reads it.
@@ -115,11 +131,28 @@ final class UntangleViewModel {
     /// holds it.
     var lookedAtNodeIndex: Int? { grabOrder.first { $0 != 0 } }
 
+    // MARK: - Sound captions
+
+    /// The dragon made `sound`, `direction` from where the player was looking (nil: in view).
+    func heard(_ sound: DragonSound, from direction: CaptionDirection?) {
+        soundCaptionCount += 1
+        soundCaption = SoundCaption(sound: sound, direction: direction, id: soundCaptionCount)
+    }
+
+    /// `caption` has been read: it goes, unless a newer one has taken its place.
+    func clearSoundCaption(_ caption: SoundCaption) {
+        if soundCaption == caption { soundCaption = nil }
+    }
+
     // MARK: - Dragon actions
 
     /// The player taps the dragon circling the tree: it gets angry (glares, growls, snorts smoke) for
     /// `alertDuration` seconds, then calms down and keeps circling. Only the elixir brings it down (`callDragon`).
     func tapDragon() {
+        if phase == .untangling && tapsOnly {
+            loosenKnot()
+            return
+        }
         guard phase == .captive else { return }
         phase = .alerted
         alertedTime = 0
@@ -181,6 +214,7 @@ final class UntangleViewModel {
         behavior.reset()
         userGrabbedNodes = []
         grabOrder = []
+        loosening = nil
         untangledTime = 0
         restlessness = 0
         settleFrom = nil
@@ -203,6 +237,19 @@ final class UntangleViewModel {
     func drag(node index: Int, to point: SIMD3<Float>) {
         guard userGrabbedNodes.contains(index) else { return }
         simulation.drag(index, to: point)
+    }
+
+    /// Play with Taps (or no hand tracking): a tap on the tangled dragon loosens its knot a step. The body glides
+    /// (`loosenDuration`) a share of the way to an untied ring, one share per crossing left: a three-crossing knot
+    /// comes undone in about three taps. A fit of anger in progress stops, as when a hand grabs it; the next fits
+    /// still come if the player waits.
+    func loosenKnot() {
+        guard phase == .untangling, loosening == nil, userGrabbedNodes.isEmpty else { return }
+        behavior.interrupt(simulation)
+        let from = simulation.positions
+        let ring = TangleShape.loop.positions(config: config)
+        let share = 1 / Float(max(crossingCount, 1))
+        loosening = Loosening(from: from, to: zip(from, ring).map { $0 + ($1 - $0) * share })
     }
 
     func release(node index: Int) {
@@ -312,9 +359,18 @@ final class UntangleViewModel {
             settleTime += deltaTime
             if settleTime >= settleDuration { settleFrom = nil }
         }
-        behavior.update(deltaTime: deltaTime, crossings: crossingCount,
-                        userIsGrabbing: !userGrabbedNodes.isEmpty, simulation: simulation)
-        simulation.step(deltaTime: deltaTime)
+        if var glide = loosening {
+            // A tap's loosening (`loosenKnot`): the body glides to its looser shape, the simulation resting.
+            glide.time += deltaTime
+            let amount = Elixir.smoothstep(from: 0, to: 1, min(glide.time / Self.loosenDuration, 1))
+            simulation = TangleSimulation(config: config,
+                                          positions: zip(glide.from, glide.to).map { $0 + ($1 - $0) * amount })
+            loosening = glide.time >= Self.loosenDuration ? nil : glide
+        } else {
+            behavior.update(deltaTime: deltaTime, crossings: crossingCount,
+                            userIsGrabbing: !userGrabbedNodes.isEmpty, simulation: simulation)
+            simulation.step(deltaTime: deltaTime)
+        }
         refreshCrossings()
 
         let rawStrain = max(0, min(1, (simulation.tension - 1) / (config.maxTension - 1)))
@@ -325,7 +381,7 @@ final class UntangleViewModel {
             restlessness = behavior.restlessness
         }
 
-        if crossingCount == 0 && !simulation.hasGrabs {
+        if crossingCount == 0 && !simulation.hasGrabs && loosening == nil {
             untangledTime += deltaTime
             if untangledTime >= solveDelay {
                 phase = .free

@@ -26,6 +26,11 @@ enum GameLanguage: String, CaseIterable, Identifiable {
     /// Written from right to left: the game's panels are laid out that way round too.
     var isRightToLeft: Bool { locale.language.characterDirection == .rightToLeft }
 
+    /// The language visionOS picked for the app from the player's own list (English when none of the game's).
+    static var app: GameLanguage {
+        Bundle.main.preferredLocalizations.lazy.compactMap { GameLanguage(rawValue: $0) }.first ?? .english
+    }
+
     /// The languages the game has words for, among an app's localizations (`Bundle.localizations`: "en", "Base"…).
     static func offered(from localizations: [String]) -> [GameLanguage] {
         allCases.filter { localizations.contains($0.rawValue) }

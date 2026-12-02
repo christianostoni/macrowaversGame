@@ -19,9 +19,9 @@ final class StoryNarrator {
         entity.components.set(ChannelAudioComponent())
     }
 
-    /// Decoded at once (~1 MB): ready to start the moment the scroll opens, in step with its subtitles.
-    func load() async {
-        resource = await GameAudio.load(StoryNarration.fileName)
+    /// `recording` decoded at once (~1 MB): ready to start the moment the scroll opens, in step with its subtitles.
+    func load(_ recording: StoryNarration.Recording) async {
+        resource = await GameAudio.load(recording.fileName)
     }
 
     func play() {

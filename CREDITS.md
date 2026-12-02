@@ -19,7 +19,7 @@ The island, the fruit models (apart from the banana's base), the ingredient gem 
 own work; the dragon is the design team's rework of the Sketchfab model above.
 
 The other sounds and the puzzle and farewell music were generated for this project (ElevenLabs sound effects and
-MiniMax music, through Pika). Their sources are in `Assets/Audio/`. The story's English narration was made with an
-ElevenLabs voice (Eleven Multilingual v2) in Pika's Speech Studio, its source in `Assets/Audio/`. The story scroll's
+MiniMax music, through Pika). Their sources are in `Assets/Audio/`. The story's narration, in English, Persian, Italian and German,
+was made with ElevenLabs voices (Eleven Multilingual v2, and v3 for Persian) in Pika's Speech Studio, its sources in `Assets/Audio/`. The story scroll's
 paper and painting were made with ChatGPT for this project, and its text is set in Noto Nastaliq Urdu (SIL Open Font
 License, part of macOS); their sources are in `Assets/Scroll/`.

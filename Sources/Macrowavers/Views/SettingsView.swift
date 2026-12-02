@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// The Settings window, opened by the Settings button under Start: pushed in place of the launch window, which comes
 /// back when it closes (Done or the window's close button), so Start is never hidden behind it. The player's settings
@@ -19,6 +20,15 @@ struct SettingsView: View {
     @Environment(GameSettings.self) private var settings
     @Environment(\.dismissWindow) private var dismissWindow
 
+    /// Sound Captions: visionOS's Closed Captions setting until the player changes it here.
+    private var soundCaptions: Binding<Bool> {
+        Binding {
+            settings.showsSoundCaptions(systemCaptions: UIAccessibility.isClosedCaptioningEnabled)
+        } set: {
+            settings.soundCaptions = $0
+        }
+    }
+
     var body: some View {
         @Bindable var settings = settings
         NavigationStack {
@@ -33,19 +43,33 @@ struct SettingsView: View {
                                 Text(verbatim: language.name).tag(GameLanguage?.some(language))
                             }
                         }
+                        // The narrator's language: the languages it has been recorded in.
+                        Picker("Voice", selection: $settings.narratorLanguage) {
+                            Text("Same as the Text").tag(GameLanguage?.none)
+                            ForEach(StoryNarration.recordings.map(\.language)) { language in
+                                Text(verbatim: language.name).tag(GameLanguage?.some(language))
+                            }
+                        }
                     } header: {
                         Text("Language")
                     } footer: {
-                        Text("The words on the game's pages and the story's subtitles.")
+                        Text("Text: the words on the game's pages and the story's subtitles. Voice: the narrator who reads the story.")
                     }
                 }
                 Section {
                     Toggle("Music", isOn: $settings.isMusicOn)
                     Toggle("Narrator's Voice", isOn: $settings.isNarratorVoiceOn)
+                    Toggle("Sound Captions", isOn: soundCaptions)
                 } header: {
                     Text("Sound")
                 } footer: {
-                    Text("The story's subtitles show even without the narrator's voice.")
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("The story's subtitles show even without the narrator's voice.")
+                        Text("""
+                            Sound Captions show what the dragon's sounds say, with an arrow towards it. They follow \
+                            Closed Captions in Accessibility until you change them here.
+                            """)
+                    }
                 }
                 Section {
                     Toggle("Play with Taps", isOn: $settings.playsWithTaps)
@@ -53,8 +77,8 @@ struct SettingsView: View {
                     Text("Gestures")
                 } footer: {
                     Text("""
-                        A tap chops the pineapple and brews the elixir, and the dragon flies itself on the ride. \
-                        The game won't ask to track your hands.
+                        A tap opens the fruit, brews the elixir and loosens the dragon's knot, and the dragon flies \
+                        itself on the ride. The game won't ask to track your hands.
                         """)
                 }
                 Section {
