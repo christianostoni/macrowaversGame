@@ -294,6 +294,7 @@ private struct FeastMessagesView: View {
     @Environment(StoryViewModel.self) private var story
     /// Reduce Motion: the words fade in, they do not pop.
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
     /// A word for a moment after something happens.
     @State private var flash: LocalizedStringResource?
     /// The current stage's hint, for its first seconds.
@@ -318,6 +319,8 @@ private struct FeastMessagesView: View {
                     .gameBacking(in: .capsule, contrast: contrast)
                     .transition(reduceMotion ? .opacity : .scale.combined(with: .opacity))
                     .id(message.key)
+                    // VoiceOver hears each word as it appears.
+                    .onAppear { AccessibilityNotification.Announcement(locale.words(message)).post() }
             }
         }
         .animation(.easeInOut(duration: 0.4), value: story.step)

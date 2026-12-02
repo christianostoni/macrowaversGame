@@ -1,6 +1,28 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%lld crossings left" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch %lld Kreuzungen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld گره مانده"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restano %lld incroci"
+          }
+        }
+      }
+    },
     "%lld of %lld hearts" : {
       "localizations" : {
         "de" : {
@@ -19,6 +41,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld cuori su %2$lld"
+          }
+        }
+      }
+    },
+    "1 crossing left" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch 1 Kreuzung"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یک گره مانده"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resta 1 incrocio"
           }
         }
       }
@@ -243,6 +287,28 @@
         }
       }
     },
+    "Apple" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apfel"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سیب"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mela"
+          }
+        }
+      }
+    },
     "Are you ready?" : {
       "localizations" : {
         "de" : {
@@ -261,6 +327,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partiamo?"
+          }
+        }
+      }
+    },
+    "Banana" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banane"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موز"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banana"
           }
         }
       }
@@ -485,6 +573,50 @@
         }
       }
     },
+    "Circling the tree" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kreist um den Baum"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گرد درخت می‌چرخد"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gira intorno all'albero"
+          }
+        }
+      }
+    },
+    "Closed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschlossen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بسته"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiuso"
+          }
+        }
+      }
+    },
     "Closes the tip" : {
       "localizations" : {
         "de" : {
@@ -661,6 +793,28 @@
         }
       }
     },
+    "Dragon" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drache"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اژدها"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drago"
+          }
+        }
+      }
+    },
     "Eat the fruits. Push the horns forward to fly faster." : {
       "localizations" : {
         "de" : {
@@ -815,6 +969,72 @@
         }
       }
     },
+    "Flying to you" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fliegt zu dir"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "به سوی تو پرواز می‌کند"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vola verso di te"
+          }
+        }
+      }
+    },
+    "Found" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gefunden"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پیدا شده"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trovata"
+          }
+        }
+      }
+    },
+    "Free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frei"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آزاد"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libero"
+          }
+        }
+      }
+    },
     "Fresh orange wedges!" : {
       "localizations" : {
         "de" : {
@@ -833,6 +1053,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Spicchi d'arancia freschi!"
+          }
+        }
+      }
+    },
+    "Gem" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edelstein"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گوهر"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemma"
+          }
+        }
+      }
+    },
+    "Gem %lld of %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edelstein %1$lld von %2$lld"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گوهر %1$lld از %2$lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemma %1$lld di %2$lld"
           }
         }
       }
@@ -987,6 +1251,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se il drago si allontana, il suo corpo si annoda più stretto, e il suo cuore si riempie di rabbia."
+          }
+        }
+      }
+    },
+    "In orbit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Orbit"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در مدار"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In orbita"
+          }
+        }
+      }
+    },
+    "In the elixir" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Elixier"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در اکسیر"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nell'elisir"
+          }
+        }
+      }
+    },
+    "Inside its fruit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In seiner Frucht"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "درون میوه‌اش"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dentro il suo frutto"
           }
         }
       }
@@ -1233,6 +1563,28 @@
         }
       }
     },
+    "On the tree" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Am Baum"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی درخت"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sull'albero"
+          }
+        }
+      }
+    },
     "Once there was, once there was not." : {
       "localizations" : {
         "de" : {
@@ -1299,6 +1651,28 @@
         }
       }
     },
+    "Open" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "باز"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperto"
+          }
+        }
+      }
+    },
     "Opens in Safari" : {
       "localizations" : {
         "de" : {
@@ -1339,6 +1713,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apre l'isola fluttuante e inizia la storia"
+          }
+        }
+      }
+    },
+    "Orange" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orange"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پرتقال"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arancia"
           }
         }
       }
@@ -1431,6 +1827,28 @@
         }
       }
     },
+    "Pineapple" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ananas"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آناناس"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ananas"
+          }
+        }
+      }
+    },
     "Play with Taps" : {
       "localizations" : {
         "de" : {
@@ -1493,6 +1911,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Avvelenato! La shamseh ha perso due pezzi di vetro."
+          }
+        }
+      }
+    },
+    "Pomegranate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Granatapfel"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انار"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melograno"
           }
         }
       }
@@ -1647,6 +2087,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guida il drago per le corna"
+          }
+        }
+      }
+    },
+    "Same as the Text" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie der Text"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "همان زبان متن"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come il testo"
+          }
+        }
+      }
+    },
+    "Scroll" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schriftrolle"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طومار"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotolo"
           }
         }
       }
@@ -1849,6 +2333,50 @@
         }
       }
     },
+    "Tangled: %lld crossings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verknotet: %lld Kreuzungen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گره‌خورده: %lld گره"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annodato: %lld incroci"
+          }
+        }
+      }
+    },
+    "Tangled: 1 crossing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verknotet: 1 Kreuzung"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گره‌خورده: یک گره"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annodato: 1 incrocio"
+          }
+        }
+      }
+    },
     "Tap a gem to create the elixir." : {
       "localizations" : {
         "de" : {
@@ -2025,6 +2553,28 @@
         }
       }
     },
+    "Text: the words on the game's pages and the story's subtitles. Voice: the narrator who reads the story." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text: die Wörter auf den Seiten des Spiels und die Untertitel der Geschichte. Stimme: der Erzähler, der die Geschichte liest."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متن: واژه‌های صفحه‌های بازی و زیرنویس‌های داستان. صدا: راوی‌ای که داستان را می‌خواند."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testo: le parole delle pagine del gioco e i sottotitoli della storia. Voce: il narratore che legge la storia."
+          }
+        }
+      }
+    },
     "Thank you" : {
       "localizations" : {
         "de" : {
@@ -2091,6 +2641,28 @@
         }
       }
     },
+    "The dragon is free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Drache ist frei"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اژدها آزاد است"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il drago è libero"
+          }
+        }
+      }
+    },
     "The dragon is full! Congrats" : {
       "localizations" : {
         "de" : {
@@ -2153,6 +2725,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L'elisir si sta preparando."
+          }
+        }
+      }
+    },
+    "The elixir is ready" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Elixier ist fertig"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اکسیر آماده است"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'elisir è pronto"
           }
         }
       }
@@ -2311,28 +2905,6 @@
         }
       }
     },
-    "The words on the game's pages and the story's subtitles." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Wörter auf den Seiten des Spiels und die Untertitel der Geschichte."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "واژه‌های صفحه‌های بازی و زیرنویس‌های داستان."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le parole delle pagine del gioco e i sottotitoli della storia."
-          }
-        }
-      }
-    },
     "This one goes back to the tree." : {
       "localizations" : {
         "de" : {
@@ -2439,6 +3011,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lingua del Vision Pro"
+          }
+        }
+      }
+    },
+    "Voice" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stimme"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صدا"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voce"
+          }
+        }
+      }
+    },
+    "Waiting for the elixir" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wartet auf das Elixier"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در انتظار اکسیر"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aspetta l'elisir"
           }
         }
       }
