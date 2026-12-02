@@ -54,7 +54,8 @@ enum IslandGrabberBuilder {
     /// From the trunk towards the player (island metres, scaled with the island): just past the rock's edge
     /// (~1.25 m), under the floating rocks.
     static let frontDistance: Float = 1.5
-    /// Above the floor (m): under the island, as a window's bar is under the window.
+    /// Above the floor (m) for the island at its standard height: under the island, as a window's bar is under
+    /// the window. A raised island lifts the bar as much; a lowered one leaves it on the floor.
     static let height: Float = 0.14
 
     @MainActor
@@ -80,6 +81,7 @@ enum IslandGrabberBuilder {
         var towardsViewer = SIMD2(viewer.x - placement.position.x, viewer.z - placement.position.z)
         if simd_length(towardsViewer) < 1e-3 { towardsViewer = SIMD2(0, 1) }
         let front = simd_normalize(towardsViewer) * frontDistance * placement.scale
-        return SIMD3(placement.position.x + front.x, height, placement.position.z + front.y)
+        let lift = max(placement.position.y - IslandPlacement.grassHeight, 0)
+        return SIMD3(placement.position.x + front.x, height + lift, placement.position.z + front.y)
     }
 }

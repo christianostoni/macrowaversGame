@@ -43,12 +43,18 @@ struct IslandPlacement: Equatable {
     /// How near and how far (m, across the floor, from the player's eyes to the trunk) the player can carry it:
     /// never on top of them (the island is ~2.5 m wide), never out of the room's reach.
     static let distanceRange: ClosedRange<Float> = 1.8...6
+    /// How much farther the island rises or sinks than the hand when the hand goes up or down.
+    static let liftGain: Float = 2
+    /// How low and how high the player can carry it (m, the grass above the floor): from almost sunk into the
+    /// floor (the floor occluder hides the rock) to the tree's crown well above a standing player's head.
+    static let grassHeightRange: ClosedRange<Float> = 0.1...1.8
 
     /// The island carried by its grab bar like a window, for a hand that went from `handStart` to `hand`
     /// (scene space) while the player's eyes were at `viewer`. `self` is the placement when the drag began.
     /// Across the view it follows the hand's direction (the angle the hand turned around the player), so it
     /// sweeps around them and keeps the same side towards them (the yaw turns as well); pushed or pulled, it
-    /// goes `pushGain` times the hand's way. It stays on the floor: the grass keeps its height.
+    /// goes `pushGain` times the hand's way; raised or lowered, it rises or sinks `liftGain` times the hand's way,
+    /// within `grassHeightRange`.
     func carried(from handStart: SIMD3<Float>, to hand: SIMD3<Float>, viewer: SIMD3<Float>) -> IslandPlacement {
         let eyes = SIMD2(viewer.x, viewer.z)
         let reachStart = SIMD2(handStart.x, handStart.z) - eyes
@@ -61,6 +67,8 @@ struct IslandPlacement: Equatable {
             turn = atan2(cross, simd_dot(reachStart, reach))
         }
         let push = simd_length(reach) - simd_length(reachStart)
+        let height = min(max(position.y + Self.liftGain * (hand.y - handStart.y), Self.grassHeightRange.lowerBound),
+                         Self.grassHeightRange.upperBound)
 
         var offset = SIMD2(position.x, position.z) - eyes
         // Player right above the trunk: carry it the way the hand points (or straight ahead).
@@ -74,7 +82,7 @@ struct IslandPlacement: Equatable {
         let turned = SIMD2(direction.x * cos(turn) + direction.y * sin(turn),
                            -direction.x * sin(turn) + direction.y * cos(turn))
         var placement = self
-        placement.position = SIMD3(eyes.x + turned.x * distance, position.y, eyes.y + turned.y * distance)
+        placement.position = SIMD3(eyes.x + turned.x * distance, height, eyes.y + turned.y * distance)
         let yaw = yaw + turn
         placement.yaw = atan2(sin(yaw), cos(yaw))
         return placement
