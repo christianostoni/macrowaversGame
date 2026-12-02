@@ -124,9 +124,17 @@ The story, in English: the narrator reads it when the scroll opens (below), with
   real eyes, and glides back in front of them if they look more than 40° away or move 30 cm, never while they hold
   it. Under it, `ScrollHintView` (placed from its real size, its top 2 cm under the bottom roll): the hint,
   **Continue** or **Skip the story**.
-- **The narration** (`StoryNarration`, `StoryNarrator`): the English story read by an ElevenLabs voice (Eleven
-  Multilingual v2, made in Pika's Speech Studio; source `Assets/Audio/story_narration.mp3`, in the game
-  `StoryNarration.m4a`, 55 s). It starts when the scroll opens, in the player's ears like the music, which steps back
+- **The narration** (`StoryNarration`, `StoryNarrator`): the story read by ElevenLabs voices (Eleven Multilingual
+  v2, made in Pika's Speech Studio; scripts in `Arte-1/docs/narration-prompts.md`), one recording a language
+  (`StoryNarration.Recording`): English (`StoryNarration.m4a`, 55 s), Persian (`StoryNarration_fa.m4a`, 75 s, Eleven
+  v3), Italian (`StoryNarration_it.m4a`, 57 s) and German (`StoryNarration_de.m4a`, 59 s), sources in `Assets/Audio/story_narration*.mp3`. The player hears their
+  choice in Settings > Language > Voice, else the text's language, else the headset's; English while a language
+  has no recording (`GameSettings.voiceLanguage`). Every recording reads the same 15 sentences (`StoryNarration.lines`),
+  so the subtitles are in the text's language with the voice's times, and the paper follows the voice heard. Each
+  recording's times were found with whisper.cpp (its words say which word opens each sentence) and ffmpeg's
+  silencedetect (the end of the pause before it is the start), checked on the English take against its known times
+  (all 15 within 0.01 s): `Assets/Audio/narration-timing/time_cues.py` does it for a new recording. Whisper's base
+  model hears Persian badly (47% of the words): the Persian starts were checked against the words it did hear. It starts when the scroll opens, in the player's ears like the music, which steps back
   under it (`GameMusic.duck`); Continue or Skip fades it out. The subtitles are one cue a sentence (the long one in
   two), each starting where the voice starts that sentence after a pause in the recording, so a new recording
   needs new times (`StoryNarration.cues`). The subtitles (`StorySubtitleView`) float a little below wherever the
@@ -469,6 +477,10 @@ story's pages, answers, subtitles and icon names can all be looked up.
 has its Persian, Italian and German words with the same numbers in them (Persian digits in Persian); the
 hand-tracking request is asked in each language.
 
+`NarrationVoiceTests.swift`: the narrator in every language, each recording timing the same 15 sentences (the
+painting with "The tree remembers you") and as long in the app as its times say; each language hears its own
+narrator; the voice follows the text until the player chooses it, and is kept.
+
 `GameSpeechTests.swift`: every fruit has its name, a gem and the dragon say their state, and the progress is spoken
 once per change (each gem, the elixir, each change of the knot, the dragon free), never on the first look.
 
@@ -628,6 +640,7 @@ The `Window` scene is suppressed at launch and never restored. Its rows (`Settin
 | Setting | Default | What changes |
 |---|---|---|
 | **Language: Text** | Vision Pro's Language | The language of the pages, hints and subtitles (English, فارسی, Italiano, Deutsch); see [Languages](#languages) |
+| **Language: Voice** | Same as the Text | The narrator's language (English, فارسی, Italiano, Deutsch); by default the text's |
 | **Music** | on | Off: `GameMusic` plays nothing, on the island and on the ride |
 | **Sound Captions** | visionOS's Closed Captions | Captions for the island dragon's sounds; see [Sound captions](#sound-captions) |
 | **Narrator's Voice** | on | Off: the scroll's story is not read aloud and the music does not step back; the subtitles show as usual |
@@ -660,8 +673,7 @@ layers in the middle, and the document's fill behind (`automatic` light, `system
   only after a 35° look away.
 - Above the dragon, the words sit ~0.6 m from a seated player's eyes: font sizes need checking on device.
 - The darkened room is the system's effect: how dark it looks depends on the real room's lighting.
-- The scroll is in Persian and the narration in English only; the subtitles and every other word are also in
-  Persian, Italian and German.
+- The narration, the subtitles and every other word are in English, Persian, Italian and German.
 - The English story and its narration were rewritten (a king for the Shah and a demon for the Black Div, words not
   every player knows; no worms; the curse holds the dragon to the tree), but the Persian story on the scroll
   (`Assets/Scroll/make_scroll_page.swift`) is still the old one.

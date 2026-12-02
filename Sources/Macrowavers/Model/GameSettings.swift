@@ -27,6 +27,17 @@ final class GameSettings {
         didSet { defaults.set(textLanguage?.rawValue, forKey: Key.textLanguage) }
     }
 
+    /// The narrator's language (`StoryNarration.recordings`): nil is the text's (`voiceLanguage`).
+    var narratorLanguage: GameLanguage? {
+        didSet { defaults.set(narratorLanguage?.rawValue, forKey: Key.narratorLanguage) }
+    }
+
+    /// The narrator the player hears: their choice, else the text's language, else the headset's (`appLanguage`);
+    /// English while that language has no recording.
+    func voiceLanguage(appLanguage: GameLanguage) -> GameLanguage {
+        StoryNarration.recording(for: narratorLanguage ?? textLanguage ?? appLanguage).language
+    }
+
     /// Captions for the dragon's sounds on the island (`SoundCaptionView`): nil follows visionOS's own Closed Captions
     /// setting, true or false is the player's choice in the game.
     var soundCaptions: Bool? {
@@ -44,6 +55,7 @@ final class GameSettings {
         static let playsWithTaps = "playsWithTaps"
         static let textLanguage = "textLanguage"
         static let soundCaptions = "soundCaptions"
+        static let narratorLanguage = "narratorLanguage"
     }
 
     /// `defaults`: the app's own; tests pass theirs.
@@ -60,5 +72,6 @@ final class GameSettings {
         // `@Observable` routes the assignment through the full setter and `didSet` saved the value just read. A
         // value given for one launch only (a launch argument) was then kept as the player's choice.
         _textLanguage = defaults.string(forKey: Key.textLanguage).flatMap(GameLanguage.init)
+        _narratorLanguage = defaults.string(forKey: Key.narratorLanguage).flatMap(GameLanguage.init)
     }
 }

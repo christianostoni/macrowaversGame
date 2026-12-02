@@ -199,7 +199,11 @@ struct DragonImmersiveView: View {
         }
         .onChange(of: viewModel.action == .rearUp) { _, roars in music.duck(roars) }
         .task { await music.load() }
-        .task { await narrator.load() }
+        // The narrator the player chose (or the text's language): its recording, the subtitles and the paper with it.
+        .task(id: settings.voiceLanguage(appLanguage: .app)) {
+            storyScroll.recording = StoryNarration.recording(for: settings.voiceLanguage(appLanguage: .app))
+            await narrator.load(storyScroll.recording)
+        }
         .task { await viewer.start() }
         // Play with Taps: the hands are never tracked (no permission asked), the taps take over.
         .task {

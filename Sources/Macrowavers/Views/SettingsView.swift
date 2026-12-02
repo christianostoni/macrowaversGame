@@ -43,10 +43,17 @@ struct SettingsView: View {
                                 Text(verbatim: language.name).tag(GameLanguage?.some(language))
                             }
                         }
+                        // The narrator's language: the languages it has been recorded in.
+                        Picker("Voice", selection: $settings.narratorLanguage) {
+                            Text("Same as the Text").tag(GameLanguage?.none)
+                            ForEach(StoryNarration.recordings.map(\.language)) { language in
+                                Text(verbatim: language.name).tag(GameLanguage?.some(language))
+                            }
+                        }
                     } header: {
                         Text("Language")
                     } footer: {
-                        Text("The words on the game's pages and the story's subtitles.")
+                        Text("Text: the words on the game's pages and the story's subtitles. Voice: the narrator who reads the story.")
                     }
                 }
                 Section {

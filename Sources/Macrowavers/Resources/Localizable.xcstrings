@@ -2091,6 +2091,28 @@
         }
       }
     },
+    "Same as the Text" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie der Text"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "همان زبان متن"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come il testo"
+          }
+        }
+      }
+    },
     "Scroll" : {
       "localizations" : {
         "de" : {
@@ -2531,6 +2553,28 @@
         }
       }
     },
+    "Text: the words on the game's pages and the story's subtitles. Voice: the narrator who reads the story." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text: die Wörter auf den Seiten des Spiels und die Untertitel der Geschichte. Stimme: der Erzähler, der die Geschichte liest."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متن: واژه‌های صفحه‌های بازی و زیرنویس‌های داستان. صدا: راوی‌ای که داستان را می‌خواند."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testo: le parole delle pagine del gioco e i sottotitoli della storia. Voce: il narratore che legge la storia."
+          }
+        }
+      }
+    },
     "Thank you" : {
       "localizations" : {
         "de" : {
@@ -2861,28 +2905,6 @@
         }
       }
     },
-    "The words on the game's pages and the story's subtitles." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Wörter auf den Seiten des Spiels und die Untertitel der Geschichte."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "واژه‌های صفحه‌های بازی و زیرنویس‌های داستان."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le parole delle pagine del gioco e i sottotitoli della storia."
-          }
-        }
-      }
-    },
     "This one goes back to the tree." : {
       "localizations" : {
         "de" : {
@@ -2989,6 +3011,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lingua del Vision Pro"
+          }
+        }
+      }
+    },
+    "Voice" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stimme"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صدا"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voce"
           }
         }
       }
