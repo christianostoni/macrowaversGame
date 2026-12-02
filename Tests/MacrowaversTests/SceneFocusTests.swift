@@ -166,13 +166,34 @@ struct IslandCarryTests {
         #expect(abs(carried.yaw - angle) < 1e-4)
     }
 
-    @Test func pushedItGoesFartherThanTheHandAndStaysOnTheFloor() {
+    @Test func pushedItGoesFartherThanTheHand() {
         let start = IslandPlacement.standard
-        let pushed = start.carried(from: hand, to: hand + SIMD3(0, 0.3, -0.2), viewer: viewer)
+        let pushed = start.carried(from: hand, to: hand + SIMD3(0, 0, -0.2), viewer: viewer)
 
         #expect(abs(distance(pushed) - (distance(start) + IslandPlacement.pushGain * 0.2)) < 1e-4)
         #expect(pushed.position.y == start.position.y)
         #expect(abs(pushed.yaw - start.yaw) < 1e-5)
+    }
+
+    @Test func raisedOrLoweredItRisesOrSinksMoreThanTheHand() {
+        let start = IslandPlacement.standard
+        let raised = start.carried(from: hand, to: hand + SIMD3(0, 0.2, 0), viewer: viewer)
+        let lowered = start.carried(from: hand, to: hand - SIMD3(0, 0.1, 0), viewer: viewer)
+
+        #expect(abs(raised.position.y - (start.position.y + IslandPlacement.liftGain * 0.2)) < 1e-5)
+        #expect(abs(lowered.position.y - (start.position.y - IslandPlacement.liftGain * 0.1)) < 1e-5)
+        // Only the height changes.
+        #expect(abs(distance(raised) - distance(start)) < 1e-4)
+        #expect(abs(raised.yaw - start.yaw) < 1e-5)
+    }
+
+    @Test func itNeverSinksIntoTheFloorNorFliesAway() {
+        let start = IslandPlacement.standard
+        let sunk = start.carried(from: hand, to: hand - SIMD3(0, 1, 0), viewer: viewer)
+        let flown = start.carried(from: hand, to: hand + SIMD3(0, 2, 0), viewer: viewer)
+
+        #expect(sunk.position.y == IslandPlacement.grassHeightRange.lowerBound)
+        #expect(flown.position.y == IslandPlacement.grassHeightRange.upperBound)
     }
 
     @Test func itNeverLandsOnThePlayerNorLeavesTheRoom() {

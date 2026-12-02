@@ -21,7 +21,8 @@ placeholder is used when it is not in the bundle.
 3. Spin the island by dragging its rock (or with both hands): the dragon turns with it. The side of the island
    facing you follows your hand, wherever you look on the rock. To put the island somewhere else, pinch its
    **grab bar** (the white pill on the floor in front of it, like a window's bar) and move your hand: the island
-   goes where your hand points, farther when you push, nearer when you pull.
+   goes where your hand points, farther when you push, nearer when you pull, higher when you raise your hand,
+   lower when you lower it.
 4. Look at the dragon and pinch (tap): it gets angry for ~3 s. It won't come near you until it is soothed.
 5. Pick fruit on the tree and open them: each frees an **ingredient** that joins a small orbit on your right (see
    [The tree's fruit](../apple-artifact/README.md)). With three in orbit, snap your fingers (or tap one): they
@@ -146,12 +147,15 @@ Grab start/end comes from `ManipulationEvents.WillBegin/DidHandOff/WillRelease/W
   does nothing): 0.4 m (`IslandPlacement.spinDistance`) turns it by one radian, from any side of the island.
   While both hands rotate it, the two-hand rotation drives the island and the drag resumes from there.
 - **The island is carried by its grab bar like a window (`IslandGrabber.swift`, `IslandPlacement.carried`).** A
-  white pill (0.24 m, `UnlitMaterial` at 60 %) stands on the floor (0.14 m up) 1.5 m in front of the trunk, on
+  white pill (0.24 m, `UnlitMaterial` at 60 %) stands on the floor (0.14 m up, lifted as much as the island is raised
+  above its standard height) 1.5 m in front of the trunk, on
   the player's side, turned to their eyes (`IslandGrabberSystem`); it lives outside the island's root, so it
   neither spins nor bobs, and it fades with the island (`FocusDimmingComponent`, part `.island`). Pinch and drag
   it: across the view the island follows the angle the hand turns around the player (it sweeps around them, and
   its yaw turns as much, so the same side keeps facing them); pushed or pulled, it moves 3× the hand's way
-  (`pushGain`), between 1.8 and 6 m from the player's eyes (`distanceRange`); the grass keeps its height. The
+  (`pushGain`), between 1.8 and 6 m from the player's eyes (`distanceRange`); raised or lowered, it rises or sinks
+  2× the hand's way (`liftGain`), the grass between 0.1 and 1.8 m above the floor (`grassHeightRange`; the floor
+  occluder stays on the floor, so a lowered island still seems to rise out of it). The
   view model only stores the placement (`moveIsland(to:viewer:)`); the view moves the float's rest point
   (`FloatingComponent.base`) and the floor occluder. The dragon circling the tree, the fruit and the elixir's
   target follow by themselves (they hang from the island or read its transform every frame). While the dragon is
