@@ -41,7 +41,6 @@ struct FruitPanelView: View {
             if let detail {
                 Label(detail.text, systemImage: detail.icon)
                     .monospacedDigit()
-                    .foregroundStyle(.secondary)
                     .contentTransition(.numericText())
                     .animation(.default, value: orchard.caughtWorms)
             }
@@ -109,18 +108,22 @@ struct FruitPanelView: View {
     private var openHint: LocalizedStringResource? {
         switch orchard.focusedFruit?.kind {
         case .apple:
-            if !orchard.isAppleOpen { return "Pull to open the apple." }
+            if !orchard.isAppleOpen {
+                return orchard.isHandTrackingAvailable ? "Pull to open the apple." : "Tap the apple to open it."
+            }
             return orchard.focusedOrb == .sealed
                 ? "Catch the worms! They are sneaky, and get fast."
                 : "Only worms in this one."
         case .pomegranate:
-            return orchard.pomegranateBurst ? "Drag the seeds around for fun." : "Pull it apart with both hands."
+            if orchard.pomegranateBurst { return "Drag the seeds around for fun." }
+            return orchard.isHandTrackingAvailable ? "Pull it apart with both hands." : "Tap it to open it."
         case .banana:
-            return "Pinch a strip and peel the whole banana."
+            return orchard.isHandTrackingAvailable
+                ? "Pinch a strip and peel the whole banana."
+                : "Tap the banana to peel it, a strip at a time."
         case .orange:
-            return orchard.orangeOpened
-                ? "Fresh orange wedges!"
-                : "Pull it apart with both hands."
+            if orchard.orangeOpened { return "Fresh orange wedges!" }
+            return orchard.isHandTrackingAvailable ? "Pull it apart with both hands." : "Tap it to open it."
         case .pineapple:
             return orchard.isHandTrackingAvailable
                 ? "Chop the pineapple with an open hand."

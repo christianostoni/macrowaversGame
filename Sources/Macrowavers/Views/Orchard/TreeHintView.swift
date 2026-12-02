@@ -43,7 +43,6 @@ struct TreeHintView: View {
     private var page: some View {
         StoryPageCard(page: Self.words, in: locale, isChapter: false) {
             Label("Pinch to pick a fruit", systemImage: "hand.pinch")
-                .foregroundStyle(.secondary)
         }
     }
 

@@ -45,4 +45,9 @@ enum DragonPhase: Equatable {
         case .receivingElixir, .approaching, .landing, .free: .none
         }
     }
+
+    /// With Play with Taps (or no hand tracking) the knot is tapped, not grabbed (`UntangleViewModel.loosenKnot`).
+    func interaction(tapsOnly: Bool) -> Interaction {
+        tapsOnly && interaction == .grab ? .tap : interaction
+    }
 }

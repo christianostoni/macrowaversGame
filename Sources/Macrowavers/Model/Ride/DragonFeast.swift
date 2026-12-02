@@ -305,13 +305,13 @@ struct DragonFeast {
         var isPulled = false
         if plant.isGood, simd_dot(-toMouth, ride.forward) > 0 {
             reach = distance
-            if distance < level.pullRadius {
+            if distance < level.pullRadius + (ride.reducesMotion ? Settings.gentleExtraPull : 0) {
                 plant.position += toMouth / distance * min(Settings.pullSpeed * deltaTime, distance)
                 isPulled = true
             }
         }
         // The swing's speed (the derivative of `sway · sin`): a fruit being pulled in stops dodging.
-        if level.sway > 0, !isPulled {
+        if level.sway > 0, !isPulled, !ride.reducesMotion {
             let rate = 2 * Float.pi / Settings.swayPeriod
             plant.position += plant.swayAxis * (level.sway * rate * cos(time * rate + plant.swayPhase) * deltaTime)
         }
@@ -356,7 +356,8 @@ struct DragonFeast {
         let isBanana = roll < level.bananaShare
         let isPoisoned = !isBanana && roll < level.bananaShare + level.poisonShare
         let kind = isBanana ? FruitKind.banana : Settings.liked.randomElement(using: &random) ?? .apple
-        let seen = SIMD3(Float.random(in: -Settings.side...Settings.side, using: &random),
+        let side = ride.reducesMotion ? Settings.gentleSide : Settings.side
+        let seen = SIMD3(Float.random(in: -side...side, using: &random),
                          Float.random(in: Settings.height, using: &random),
                          -Float.random(in: ahead, using: &random))
         // Across the flight, level: it dodges sideways, never towards the player.
@@ -439,6 +440,10 @@ extension DragonFeast {
         /// the dragon's mouth.
         static let ahead: ClosedRange<Float> = 16...36
         static let side: Float = 6.5
+        /// Reduce Motion (`DragonRide.reducesMotion`, gentler turns): the fruit appear within this distance of the
+        /// flight line (m), the aim helps from this much farther (m), and they never dodge.
+        static let gentleSide: Float = 4
+        static let gentleExtraPull: Float = 1.5
         static let height: ClosedRange<Float> = -2.5...2.2
         /// The first fruit of a new sky start closer, so there is something to eat at once.
         static let firstAhead: ClosedRange<Float> = 9...36
