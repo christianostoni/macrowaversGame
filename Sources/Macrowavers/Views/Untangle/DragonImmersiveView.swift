@@ -196,6 +196,8 @@ struct DragonImmersiveView: View {
         // Play with Taps: the hands are never tracked (no permission asked), the taps take over.
         .task {
             orchard.isHandTrackingAvailable = settings.playsWithTaps ? false : await hands.start()
+            // No hands: the knot is tapped loose (`UntangleViewModel.loosenKnot`).
+            viewModel.tapsOnly = !orchard.isHandTrackingAvailable
             await hands.track()
         }
         .onAppear { viewModel.immersiveSpaceState = .open }

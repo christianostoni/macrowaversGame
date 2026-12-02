@@ -467,6 +467,10 @@ story's pages, answers, subtitles and icon names can all be looked up.
 has its Persian, Italian and German words with the same numbers in them (Persian digits in Persian); the
 hand-tracking request is asked in each language.
 
+`TapPlayTests.swift`: with Play with Taps a tap opens every fruit and peels the banana a strip per tap (nothing with
+tracked hands), and taps loosen the knot step by step, gliding, until the dragon is free in about as many taps as
+it has crossings (nothing outside the puzzle).
+
 `GameContrastTests.swift`: the usual settings keep the clear glass; Increase Contrast or Reduce Transparency backs
 the words, dark enough for white words.
 
@@ -609,7 +613,7 @@ The `Window` scene is suppressed at launch and never restored. Its rows (`Settin
 | **Music** | on | Off: `GameMusic` plays nothing, on the island and on the ride |
 | **Sound Captions** | visionOS's Closed Captions | Captions for the island dragon's sounds; see [Sound captions](#sound-captions) |
 | **Narrator's Voice** | on | Off: the scroll's story is not read aloud and the music does not step back; the subtitles show as usual |
-| **Play with Taps** | off | On: hand tracking is never started (no permission asked) and the game plays as when the player did not allow it: a tap chops the pineapple, a tap on a gem brews the elixir, the dragon flies itself and a tap on the sky breathes fire |
+| **Play with Taps** | off | On: hand tracking is never started (no permission asked) and taps do what the hands would: a tap on the fruit in front of the player opens it (the banana a strip per tap, `OrchardViewModel.tapFocusedFruit`), a tap on a gem brews the elixir, a tap on the tangled dragon loosens its knot a step (about one tap per crossing; in this mode its body takes taps, not grabs, `UntangleViewModel.loosenKnot`), the dragon flies itself and a tap on the sky breathes fire. The same holds whenever hand tracking is not allowed |
 | **App Icon** | Stone Dragon | See [The app icon](#the-app-icon); hidden where alternate icons are not supported (the simulator) |
 
 **About** shows the version and links to the game's pages on its website (`macrowavers.pages.dev`, opened in
