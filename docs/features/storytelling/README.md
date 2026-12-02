@@ -285,6 +285,8 @@ Sources/Macrowavers/
 ├── Views/GameLanguageEnvironment.swift  `.gameLanguage(_:)`: a view's words in the player's language
 ├── Views/GameTextScale.swift            Larger Text: how much the panels and their words grow
 ├── Views/GameContrast.swift             Increase Contrast, Reduce Transparency: a dark backing behind the words
+├── Model/Accessibility/GameSpeech.swift VoiceOver: what the 3D things say, and the progress spoken as it happens
+├── Views/Untangle/VoiceOverScene.swift  VoiceOver: the 3D things labelled, activate as a tap, progress spoken
 ├── Model/Untangle/DragonSound.swift     The dragon's sounds, their captions, which sound when, where it came from
 ├── Views/Untangle/SoundCaptionView.swift  The dragon's sounds captioned under the gaze
 ├── Resources/Localizable.xcstrings      The string catalog: every sentence the player reads
@@ -467,6 +469,9 @@ story's pages, answers, subtitles and icon names can all be looked up.
 has its Persian, Italian and German words with the same numbers in them (Persian digits in Persian); the
 hand-tracking request is asked in each language.
 
+`GameSpeechTests.swift`: every fruit has its name, a gem and the dragon say their state, and the progress is spoken
+once per change (each gem, the elixir, each change of the knot, the dragon free), never on the first look.
+
 `TapPlayTests.swift`: with Play with Taps a tap opens every fruit and peels the banana a strip per tap (nothing with
 tracked hands), and taps loosen the knot step by step, gliding, until the dragon is free in about as many taps as
 it has crossings (nothing outside the puzzle).
@@ -599,6 +604,19 @@ team's frame stays), behind the feast's words over the sky, and behind the scrol
 ("Tap to continue", the fruit's, the tree's) turn from the see-through secondary style to solid white. With both off
 the cards keep their clear glass. The system's own glass panels (the orbit's label, the ride's hint, the loading
 panel) are left to the system.
+
+## VoiceOver
+
+The windows and panels are read as they are (their words are text). In the island's space the 3D things the player
+acts on say what they are and how they are (`VoiceOverScene`, words from `GameSpeech`, in the player's language): a
+fruit (its name; on the tree, closed or open), a gem (inside its fruit, found, in orbit, in the elixir), the dragon
+(circling the tree, waiting for the elixir, flying to you, tangled with its crossings, free) and the scroll.
+VoiceOver's activate does what a tap does, whatever the hands: a fruit on the tree comes close, the fruit in front
+opens (the banana a strip at a time), a gem joins the orbit or brews the elixir, the tangled dragon's knot loosens a
+step (`UntangleViewModel.loosenKnot`), the scroll opens. Progress is spoken as it happens (`ProgressAnnouncer`):
+each gem found ("Gem 2 of 3"), the elixir ready, each change of the knot ("2 crossings left", also when a fit
+tangles it more), the dragon free. On the ride the feast's words are spoken as they appear; steering to the fruit
+still needs sight (the autopilot flies without hands).
 
 ## Settings
 

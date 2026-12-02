@@ -33,6 +33,7 @@ struct DragonBodySystem: System {
     @MainActor
     static func registerAll() {
         DragonNodeComponent.registerComponent()
+        SpokenWordsComponent.registerComponent()
         DragonBodyComponent.registerComponent()
         OrbitComponent.registerComponent()
         DragonTapTargetComponent.registerComponent()

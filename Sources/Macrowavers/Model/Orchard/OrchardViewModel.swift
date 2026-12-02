@@ -2,7 +2,7 @@ import Foundation
 import Observation
 import simd
 
-enum FruitKind: Equatable {
+enum FruitKind: Equatable, CaseIterable {
     case apple
     case pomegranate
     case banana
@@ -269,7 +269,14 @@ final class OrchardViewModel {
     /// apple's slices open, the pomegranate bursts, the orange splits into wedges, the pineapple is chopped, and the
     /// banana peels one strip per tap. With tracked hands it does nothing: the gestures are the game.
     func tapFocusedFruit() {
-        guard !isHandTrackingAvailable, let kind = focusedFruit?.kind else { return }
+        guard !isHandTrackingAvailable else { return }
+        openFocusedFruitStep()
+    }
+
+    /// Opens the fruit in front of the player as its gesture would, a banana strip at a time: a tap with Play with
+    /// Taps (`tapFocusedFruit`), or VoiceOver's activate, whatever the hands.
+    func openFocusedFruitStep() {
+        guard let kind = focusedFruit?.kind else { return }
         switch kind {
         case .apple: setAppleOpening(1)
         case .pomegranate: setPomegranateOpening(1)

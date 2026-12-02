@@ -114,6 +114,10 @@ struct DragonImmersiveView: View {
                 anchor.addChild(panel)
             }
             subscriptions = subscribeToDragonGrabs(content)
+            // VoiceOver's activate does what a tap does (`VoiceOverScene`).
+            subscriptions.append(content.subscribe(to: AccessibilityEvents.Activate.self) { event in
+                VoiceOverScene.activate(event.entity, orchard: orchard, untangle: viewModel, scroll: storyScroll)
+            })
             // Everything is built: the launch window's spinner steps aside, the narrator speaks.
             viewModel.isWorldLoaded = true
             #if DEBUG
@@ -141,6 +145,9 @@ struct DragonImmersiveView: View {
             if let occluder = content.entities.first(where: { $0.name == IslandSceneBuilder.floorOccluderName }) {
                 occluder.position = SIMD3(islandPlacement.position.x, occluder.position.y, islandPlacement.position.z)
             }
+            // What the fruit, the gems, the dragon and the scroll say to VoiceOver; reading their state here re-runs
+            // this block when it changes.
+            VoiceOverScene.describe(content.entities, orchard: orchard, untangle: viewModel)
             let placement = viewModel.placement
             guard let playArea = content.entities.first(where: { $0.name == DragonSceneBuilder.playAreaName }) else { return }
             playArea.position = placement.position
@@ -149,6 +156,7 @@ struct DragonImmersiveView: View {
         attachments: {
             panels
         }
+        .voiceOverProgress(orchard: orchard, untangle: viewModel, language: settings.textLanguage)
         .gesture(tapDragonGesture)
         .orchardInteractions()
         .simultaneousGesture(spinIslandGesture)
