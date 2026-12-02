@@ -265,6 +265,23 @@ final class OrchardViewModel {
         }
     }
 
+    /// Play with Taps (or no hand tracking): a tap on the fruit in front of the player does what the hands would. The
+    /// apple's slices open, the pomegranate bursts, the orange splits into wedges, the pineapple is chopped, and the
+    /// banana peels one strip per tap. With tracked hands it does nothing: the gestures are the game.
+    func tapFocusedFruit() {
+        guard !isHandTrackingAvailable, let kind = focusedFruit?.kind else { return }
+        switch kind {
+        case .apple: setAppleOpening(1)
+        case .pomegranate: setPomegranateOpening(1)
+        case .orange: setOrangeOpening(1)
+        case .pineapple: chopPineapple()
+        case .banana:
+            if let strip = bananaPeel.firstIndex(where: { $0 < Self.peeledStrip }) {
+                setBananaPeel(strip: strip, progress: 1)
+            }
+        }
+    }
+
     /// Chops the pineapple in two (a hand coming down through it, or a tap).
     func chopPineapple() {
         guard focusedFruit?.kind == .pineapple, !pineappleChopped else { return }

@@ -72,8 +72,8 @@ struct DragonBodySystem: System {
             // Story chapter: tap on the island, grab in the mini-game, nothing while flying; the dragon fades
             // in and out.
             if var state = entity.components[DetanglingStateComponent.self] {
-                state.apply(phase: viewModel.phase, colliders: body.colliders, config: viewModel.config,
-                            grabTargets: body.rig.grabTargets)
+                state.apply(phase: viewModel.phase, tapsOnly: viewModel.tapsOnly, colliders: body.colliders,
+                            config: viewModel.config, grabTargets: body.rig.grabTargets)
                 state.prepareGrab(phase: viewModel.phase, colliders: body.colliders, config: viewModel.config,
                                   grabTargets: body.rig.grabTargets)
                 if viewModel.phase == .approaching || viewModel.phase == .landing { body.markers.prepare() }

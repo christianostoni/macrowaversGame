@@ -133,24 +133,24 @@
         }
       }
     },
-    "A tap chops the pineapple and brews the elixir, and the dragon flies itself on the ride. The game won't ask to track your hands." : {
+    "A tap opens the fruit, brews the elixir and loosens the dragon's knot, and the dragon flies itself on the ride. The game won't ask to track your hands." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein Tippen zerteilt die Ananas und braut das Elixier, und auf dem Ritt fliegt der Drache von selbst. Das Spiel fragt nicht, ob es deine Hände erfassen darf."
+            "value" : "Ein Tippen öffnet die Früchte, braut das Elixier und lockert den Knoten des Drachen, und auf dem Ritt fliegt der Drache von selbst. Das Spiel fragt nicht, ob es deine Hände erfassen darf."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "با یک ضربه آناناس قاچ و اکسیر ساخته می‌شود، و در پرواز اژدها خودش پرواز می‌کند. بازی اجازهٔ دنبال کردن دست‌هایت را نمی‌خواهد."
+            "value" : "با یک ضربه میوه باز می‌شود، اکسیر ساخته می‌شود و گره اژدها شل می‌شود، و در پرواز اژدها خودش پرواز می‌کند. بازی اجازهٔ دنبال کردن دست‌هایت را نمی‌خواهد."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un tocco taglia l'ananas e prepara l'elisir, e in volo il drago vola da solo. Il gioco non chiederà di rilevare le tue mani."
+            "value" : "Un tocco apre i frutti, prepara l'elisir e allenta il nodo del drago, e in volo il drago vola da solo. Il gioco non chiederà di rilevare le tue mani."
           }
         }
       }
@@ -1889,6 +1889,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toccalo per aprirlo."
+          }
+        }
+      }
+    },
+    "Tap it to open it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe darauf, um sie zu öffnen."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رویش ضربه بزن تا باز شود."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toccalo per aprirlo."
+          }
+        }
+      }
+    },
+    "Tap the apple to open it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf den Apfel, um ihn zu öffnen."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی سیب ضربه بزن تا باز شود."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca la mela per aprirla."
+          }
+        }
+      }
+    },
+    "Tap the banana to peel it, a strip at a time." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf die Banane, um sie Streifen für Streifen zu schälen."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی موز ضربه بزن تا نوار به نوار پوست کنده شود."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca la banana per sbucciarla, una striscia alla volta."
           }
         }
       }

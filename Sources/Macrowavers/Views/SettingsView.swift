@@ -70,8 +70,8 @@ struct SettingsView: View {
                     Text("Gestures")
                 } footer: {
                     Text("""
-                        A tap chops the pineapple and brews the elixir, and the dragon flies itself on the ride. \
-                        The game won't ask to track your hands.
+                        A tap opens the fruit, brews the elixir and loosens the dragon's knot, and the dragon flies \
+                        itself on the ride. The game won't ask to track your hands.
                         """)
                 }
                 Section {

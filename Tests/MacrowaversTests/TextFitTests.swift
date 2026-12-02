@@ -19,6 +19,7 @@ struct TextFitTests {
         "Pull to open the apple.", "Catch the worms! They are sneaky, and get fast.", "Only worms in this one.",
         "Drag the seeds around for fun.", "Pull it apart with both hands.", "Pinch a strip and peel the whole banana.",
         "Fresh orange wedges!", "Chop the pineapple with an open hand.", "Tap it to cut it open.",
+        "Tap the apple to open it.", "Tap it to open it.", "Tap the banana to peel it, a strip at a time.",
     ]
 
     // MARK: Measuring
